@@ -1,0 +1,129 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'fileOperation'}}" />
+
+    <view class="operation-radio-view">
+        <radio-group bindchange="operationRadioChange">
+            <label class="radio radio-{{item.value}}" ma:for="{{ operations }}" ma:key="{{ item.value }}">
+                <radio id="{{ item.value }}" value="{{ item.value }}" checked="{{ item.checked }}" />
+                {{ item.name }}
+            </label>
+        </radio-group>
+    </view>
+
+    <view class="split-line"></view>
+
+    <!-- 读写文件 -->
+    <view class="page-body" ma:if="{{operations[0].checked}}">
+        <view class="page-section">
+            <view class="page-section-title">输入文件路径</view>
+            <view class="textarea-wrp">
+                <textarea class="textarea input__file-path" value="{{filePath}}" bindblur="filePathChange" placeholder="文件路径" maxlength="-1"></textarea>
+            </view>
+        </view>
+
+        <view class="page-section">
+            <view class="weui-cells__title">输入文本编码</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input input__file-encode" model:value="{{encoding}}" placeholder="文本编码" />
+                </view>
+            </view>
+        </view>
+
+        <view class="page-section page-section-following">
+            <radio-group bindchange="writeTyepRadioChange">
+                <label class="radio write-str-data">
+                    <radio value="String" checked="true" />写入文本
+                </label>
+                <label class="radio write-binary-data">
+                    <radio value="ArrayBuffer" />写入二进制数据
+                </label>
+            </radio-group>
+        </view>
+        <view class="page-section" ma:if="{{writeType === 'String'}}">
+            <view class="textarea-wrp">
+                <textarea class="textarea input__file-data" value="{{stringData}}" bindblur="stringDataChange" placeholder="输入需要写入文件的文本" maxlength="-1"></textarea>
+            </view>
+        </view>
+        <view class="page-section" ma:if="{{writeType === 'ArrayBuffer'}}">
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input input__file-download-url" model:value="{{downloadUrl}}" placeholder="输入需要写入文件的资源地址" />
+                </view>
+            </view>
+        </view>
+
+        <view class="page-section">
+            <button class="write-file" type="primary" bindtap="writeFile">写入文件</button>
+        </view>
+
+        <view class="page-section">
+            <view class="weui-cells__title">输入读取文件的position</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input input__read-position" type="number" model:value="{{position}}" placeholder="需要读取文件的字节起点" />
+                </view>
+            </view>
+            <view class="weui-cells__title">输入读取文件的length</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input input__read-length" type="number" model:value="{{length}}" placeholder="需要读取文件的字节长度" />
+                </view>
+            </view>
+        </view>
+        <view class="page-section">
+            <button class="read-file" type="primary" bindtap="readFile">读取文件</button>
+        </view>
+        <text class="result-text">{{ readData }}</text>
+    </view>
+
+    <!-- 复制/移动文件 -->
+    <view class="page-body" ma:if="{{operations[1].checked}}">
+        <view class="page-section">
+            <view class="page-section-title">输入源路径</view>
+            <view class="textarea-wrp">
+                <textarea class="textarea copy-source-path" value="{{srcPath}}" bindblur="srcPathChange" placeholder="复制/移动的源路径" maxlength="-1"></textarea>
+            </view>
+        </view>
+        <view class="page-section">
+            <view class="page-section-title">输入目标路径</view>
+            <view class="textarea-wrp">
+                <textarea class="textarea copy-target-path" value="{{destPath}}" bindblur="destPathChange" placeholder="复制/移动的目标路径" maxlength="-1"></textarea>
+            </view>
+        </view>
+        <view class="page-section">
+            <button class="copy-file" type="primary" data-optype="copy" bindtap="copyOrMoveFile">复制文件</button>
+            <button class="move-file" type="primary" data-optype="move" bindtap="copyOrMoveFile">移动文件</button>
+        </view>
+    </view>
+
+    <!-- 读/创建目录/是否存在/删除文件 -->
+    <view class="page-body" ma:if="{{operations[2].checked}}">
+        <view class="page-section">
+            <view class="page-section-title">输入目标路径</view>
+            <view class="textarea-wrp">
+                <textarea class="textarea operate-target-path" value="{{targetPath}}" bindblur="targetPathChange" placeholder="需要操作的目标路径" maxlength="-1"></textarea>
+            </view>
+        </view>
+        <view class="page-section">
+            <checkbox-group bindchange="recursiveChange">
+                <label class="checkbox">
+                    <checkbox class="checkbox is-recursive" value="recursive" checked="false" />mkdir是否递归创建目录 (recursive)
+                </label>
+            </checkbox-group>
+        </view>
+        <view class="page-section">
+            <button class="read-dir" type="primary" data-optype="readdir" bindtap="lastOperation">读取目录</button>
+            <button class="make-dir" type="primary" data-optype="mkdir" bindtap="lastOperation">创建目录</button>
+            <button class="is-path-exist" type="primary" data-optype="exists" bindtap="lastOperation">判断是否存在</button>
+            <button class="unlink-file" type="primary" data-optype="unlink" bindtap="lastOperation">删除文件</button>
+        </view>
+        <text class="result-text">{{ opreationResult }}</text>
+    </view>
+
+    <template is="foot" />
+</view>
+

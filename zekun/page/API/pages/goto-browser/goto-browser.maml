@@ -1,0 +1,20 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'ma.gotoHwWallet'}}" />
+    <view class="page-body">
+        <view class="btn-area">
+            <button class="goto-browser hw-wallet" bindtap="gotoHwWallet" type='primary'>打开华为钱包</button>
+            <button class="goto-browser invalid-open-url" bindtap="invalidUrlGotoBrowser" type='warn'>打开第三方应用：无效openUrl</button>
+            <button class="goto-browser no-param" bindtap="noParamGotoBrowser" type='warn'>打开第三方应用：不传openUrl</button>
+            <button class="goto-browser invalid-param-type" bindtap="invalidPTypeGotoBrowser" type='warn'>打开第三方应用：openUrl类型错误</button>
+        </view>
+    </view>
+    <view class="text-box" scroll-y="true">
+        <text space="emsp" class="api-result">{{apiResult}}</text>
+    </view>
+
+    <template is="foot" />
+</view>
+

@@ -1,0 +1,17 @@
+@import '../../../common/lib/weui.mass';
+
+.radio + .radio {
+  margin-left: 16rpx;
+}
+
+.page-section-following {
+  margin-bottom: 32rpx;
+}
+
+.example-text {
+  padding: 32rpx;
+}
+
+.radio {
+  font-size: 28rpx;
+}

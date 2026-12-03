@@ -1,0 +1,20 @@
+<import src="../../page/common/head.maml" />
+
+<view>
+    <button bindtap="onChildMethod">
+        子组件调用其子组件方法
+    </button>
+    {{propTest}}
+    <button bindtap="trigger">
+        {{text}}
+        子组件页面组件，点击调用父组件方法,展示子组件的子组件
+    </button>
+    <view ma:if="{{isDispalyItem}}">
+        <detailItem bindtap="tap" style="display: block;background:#dedcd6" ma:for="{{list}}" class="test_color" ma:for-item="item" ma:key="name" item="{{item}}" bind:myevent="onMyEvent"></detailItem>
+        <slot></slot>
+    </view>
+    <view>
+        {{i18n.t('toggle')}}
+    </view>
+</view>
+

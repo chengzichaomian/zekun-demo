@@ -1,0 +1,44 @@
+ <view class="container">
+
+     <view class="page-body">
+         <view class="page-section">
+             <view class="page-section-title">基础用法</view>
+             <view class="progress-position">
+                 <maui-progress percentage="50" style="margin-top:10px" />
+             </view>
+             <view class="progress-position">
+                 <maui-progress style="margin-top:10px" />
+             </view>
+         </view>
+
+         <view class="page-section">
+             <view class="page-section-title">线条粗细</view>
+             <view class="progress-position">
+                 <maui-progress percentage="50" stroke-width="8" />
+             </view>
+         </view>
+
+         <view class="page-section">
+             <view class="page-section-title">置灰</view>
+             <view class="progress-position">
+                 <maui-progress inactive percentage="50" />
+             </view>
+         </view>
+
+         <view class="page-section">
+             <view class="page-section-title">样式定制</view>
+             <view class="progress-position">
+                 <maui-progress pivot-text="橙色" color="#f2826a" percentage="25" />
+             </view>
+             <view class="progress-position">
+                 <maui-progress pivot-text="红色" color="#ee0a24" percentage="50" />
+             </view>
+             <view class="progress-position">
+                 <maui-progress percentage="75" pivot-text="紫色" pivot-color="#7232dd" color="linear-gradient(to right, #be99ff, #7232dd)" />
+             </view>
+         </view>
+
+     </view>
+
+ </view>
+

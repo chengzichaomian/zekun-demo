@@ -1,0 +1,17 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'ma.getStatusBarHeight'}}" />
+    <view class="page-body">
+        <view class="btn-area">
+            <button class="valid-params" bindtap="getStatusBarHeight" type='primary'>获取状态栏高度</button>
+        </view>
+    </view>
+    <view class="text-box" scroll-y="true">
+        <text space="emsp" class="api-result">{{apiResult}}</text>
+    </view>
+
+    <template is="foot" />
+</view>
+

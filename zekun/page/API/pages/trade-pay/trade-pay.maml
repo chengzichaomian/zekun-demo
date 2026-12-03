@@ -1,0 +1,40 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<sjs module="utils">
+    module.exports.stringify = function(obj) {
+        return JSON.stringify(obj, null, 2)
+    }
+</sjs>
+
+<view class="container">
+    <template is="head" data="{{title: 'tradePay'}}" />
+
+    <view class="text-box" scroll-y="true">
+        <text space="ensp" class="api-result">{{ utils.stringify(apiResult) }}</text>
+    </view>
+
+    <view class="page-body">
+        <view class="page-section-title">发起支付</view>
+        <view class="weui-cells weui-cells_after-title page-section-following">
+            <block ma:for="{{formFields}}" ma:key="{{item.prop}}">
+                <view class="weui-cell weui-cell_input">
+                    <view class="weui-cell__hd">
+                        <view class="weui-label">{{item.label}}</view>
+                    </view>
+                    <view class="weui-cell__bd">
+                        <input id="{{item.prop}}" bindinput="bindFormInput" class="weui-input" type="{{item.type || 'text'}}" placeholder="{{item.placeholder || '请输入'}}" name="{{item.prop}}" model:value="{{formData[item.prop]}}" data-target-obj="formData" data-target-prop="{{item.prop}}" data-input-config="{{item}}"></input>
+                    </view>
+                </view>
+            </block>
+        </view>
+        <view class="btn-area">
+            <view class='wrapper'>
+                <button class="trade-pay" bindtap="tradePay" type='primary'>tradePay</button>
+            </view>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "加载图标",
+  "usingComponents": {
+    "maui-loading":  "../../components/loading/index"
+   }
+}

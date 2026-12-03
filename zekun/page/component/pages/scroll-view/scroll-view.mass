@@ -1,0 +1,30 @@
+.page-section-spacing {
+  margin-top: 30px;
+}
+.scroll-view_H {
+  white-space: nowrap;
+  height: 150px;
+}
+.scroll-view-item_H {
+  display: inline-block;
+  width: 100%;
+  height: 150px;
+}
+
+.button-area{
+  display: flex;
+  margin: 0 40px;
+}
+
+.input{
+  margin: auto;
+  text-align: center;
+}
+
+.scrollTo{
+  margin: auto;
+  text-align: center;
+}
+.setPosition{
+  padding: 10px 40px 0;
+}

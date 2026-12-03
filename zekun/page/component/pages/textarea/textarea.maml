@@ -1,0 +1,31 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'textarea'}}" />
+    <view class="page-body">
+        <view class="page-section">
+            <view class="page-section-title">输入区域高度自适应，不会出现滚动条</view>
+            <view class="textarea-wrp">
+                <textarea style="height:30px" auto-height placeholder="输入区域高度自适应，不会出现滚动条" placeholderStyle="color:#4ba9f9f5;font-size:16px;" id="textarea1" bindblur="bindblur" bindfocus="bindfocus" bindlinechange="bindlinechange" bindinput="bindinput" bindconfirm="bindconfirm" />
+            </view>
+        </view>
+
+        <view class="page-section">
+            <view class="page-section-title">这是一个可以自动聚焦的textarea</view>
+            <view class="textarea-wrp">
+                <textarea focus id="textarea2" selection-start="1" selection-end="3" style="height: 3em" value="自动聚焦" maxlength="10" auto-height />
+            </view>
+        </view>
+        <view class="page-section3">
+            <view class="page-section-title2">自动化测试textarea</view>
+            <view class="textarea-wrp">
+                <textarea focus id="textarea3" selection-start="1" selection-end="3" style="height: 3em" value="自动化测试被禁用的textarea3" maxlength="10" disabled="true" auto-height />
+                <textarea id="textarea4" style="height: 3em" value="自动化测试textarea4" maxlength="10" auto-height />
+                <textarea id="textarea5" placeholder-class="placeholderClass" placeholder="自动化测试5" maxlength="10" />
+            </view>
+        </view>
+    </view>
+    <template is="foot" />
+</view>
+

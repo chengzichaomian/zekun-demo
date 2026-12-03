@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "switch",
+  "usingComponents": {
+    "maui-switch": "../../components/switch/index"
+  }
+}

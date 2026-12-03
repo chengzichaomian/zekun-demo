@@ -1,0 +1,21 @@
+{
+  "test": "test messages",
+  "test2": "test message 2, {label}, {label2}",
+  "nested": "nested message: {test}",
+  "nested2": "nested message2: {obj.nested.value}",
+  "toggle": "Toggle locale",
+  "navigate": "Navigate to Log",
+  "window.title": "I18n",
+  "log": "log",
+  "cancelEvent": "cancel localChange event",
+  "selectTest": "{gender, select, male {male} female {female} other {other}}",
+  "selectTestNest": "{mood, select, good {{how} day!} sad {{how} day.} other {Whatever!}}",
+  "component": "Component",
+  "ui": "UI",
+  "api": "API",
+  "framework": "Framework",
+  "changeLanguage": "changeLanguage",
+  "showModal": "showModal",
+  "cancel": "cancel",
+  "confirm": "confirm"
+}

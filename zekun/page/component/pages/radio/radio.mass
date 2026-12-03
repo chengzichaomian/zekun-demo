@@ -1,0 +1,6 @@
+@import '../../../common/lib/weui.mass';
+
+.radio {
+  margin-inline-end: 20rpx;
+  display: block
+}

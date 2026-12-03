@@ -1,0 +1,38 @@
+Page({
+  data: {
+    icons: [
+      'add',
+      'arrow',
+      'calendar',
+      'cell-phone',
+      'checklist',
+      'classification',
+      'collect',
+      'copy',
+      'correct',
+      'cross',
+      'delete',
+      'dialogue',
+      'download',
+      'label',
+      'place-markers',
+      'prohibit',
+      'recycle',
+      'reduce',
+      'remind',
+      'setting',
+      'shopping',
+      'upload',
+      'success-black',
+      './test.svg',
+    ],
+  },
+  testClick() {
+    console.log('click');
+  },
+  onLoad(options) {},
+  onReady() {},
+  onShow() {},
+  onHide() {},
+  onUnload() {},
+});

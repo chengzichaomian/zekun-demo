@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "popup弹出层",
+  "usingComponents": {
+      "maui-popup": "../../components/popup/index"
+  }
+}

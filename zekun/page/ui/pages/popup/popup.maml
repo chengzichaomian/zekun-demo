@@ -1,0 +1,30 @@
+<view>
+    <view ma:for="{{popupList}}" ma:for-item="item" ma:key="item.name">
+        <view class="zekun_demo_title">{{item.title}}</view>
+        <view class="zekun_demo_card">
+            <view ma:for="{{item.options}}" ma:for-item="opt" ma:key="opt.name" bindtap="selectPopup" data-id="{{opt.id}}" hover-class="zekun_demo_click">
+                <view class="zekun_form_item">
+                    <view class="zekun_cell">
+                        <view>{{opt.name}}</view>
+                        <view class="navigator-arrow"></view>
+                    </view>
+                    <view class="underLine"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+
+
+
+    <maui-popup show="{{currentId == 1}}" custom-style="padding: 30px 50px" bind:close="hideBasic">展示弹出层</maui-popup>
+    <maui-popup show="{{currentId == 2}}" custom-style="padding: 30px 50px;height: 20%" bind:close="hideBasic" position="top">顶部弹出</maui-popup>
+    <maui-popup show="{{currentId == 3}}" custom-style="padding: 30px 50px;height: 20%" bind:close="hideBasic" position="bottom">底部弹出</maui-popup>
+    <maui-popup show="{{currentId == 4}}" custom-style="padding: 30px 50px;height: 20%" bind:close="hideBasic" position="left">左侧弹出</maui-popup>
+    <maui-popup show="{{currentId == 5}}" custom-style="padding: 30px 50px;height: 20%" bind:close="hideBasic" position="right">右侧弹出</maui-popup>
+    <maui-popup show="{{currentId == 6}}" custom-style="padding: 30px 50px;height: 20%" bind:close="hideBasic" closeable position="bottom">关闭图标</maui-popup>
+    <maui-popup show="{{currentId == 7}}" custom-style="padding: 30px 50px;height: 20%" bind:close="hideBasic" close-icon="/image/demo.jpg">自定义图标</maui-popup>
+    <maui-popup show="{{currentId == 8}}" custom-style="padding: 30px 50px;height: 20%" bind:close="hideBasic">图标位置</maui-popup>
+    <maui-popup show="{{currentId == 9}}" round custom-style="padding: 30px 50px;height: 20%" bind:close="hideBasic">圆角矩阵</maui-popup>
+
+</view>
+

@@ -1,0 +1,26 @@
+.maui-empty-page {
+  height: 100%;
+  width: 100%;
+  font-family: Helvetica;
+  overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  max-width: 100%;
+}
+
+.maui-choose-value {
+  background-color: white;
+  font-weight: bolder;
+  display: flex;
+  flex-direction: row;
+  width: 90%;
+  justify-content: space-between;
+  padding: 12rpx 5%;
+}
+
+.maui-underLine {
+  height: 6rpx;
+  background-color: #324fcf;
+  width: 100%;
+}

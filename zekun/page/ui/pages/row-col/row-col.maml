@@ -1,0 +1,48 @@
+<view>
+    <view style='margin-top: 20px'>间隔20px</view>
+    <maui-row gutter="20">
+        <maui-col span="8">
+            <div class="dark" style='background-color: red'>span: 8</div>
+        </maui-col>
+        <maui-col span="8">
+            <div class="dark">span: 8</div>
+        </maui-col>
+        <maui-col span="8">
+            <div class="dark">span: 8</div>
+        </maui-col>
+    </maui-row>
+
+    <view style='margin-top: 20px'>偏移</view>
+    <maui-row style='overflow: hidden'>
+        <maui-col span="12" offset="24">
+            <div class="dark">偏移24</div>
+        </maui-col>
+        <maui-col span="12" offset="6">
+            <div class="dark">偏移6</div>
+        </maui-col>
+        <maui-col span="12">
+            <div class="light">无偏移</div>
+        </maui-col>
+    </maui-row>
+
+    <view style='margin-top: 20px'>无边距</view>
+    <maui-row>
+        <maui-col span="12">
+            <div class="dark">span: 12</div>
+        </maui-col>
+        <maui-col span="12">
+            <div class="light">span: 12</div>
+        </maui-col>
+    </maui-row>
+
+    <view style='margin-top: 20px'>全默认</view>
+    <maui-row>
+        <maui-col>
+            <div class="dark">span: 12</div>
+        </maui-col>
+        <maui-col>
+            <div class="light">span: 12</div>
+        </maui-col>
+    </maui-row>
+</view>
+

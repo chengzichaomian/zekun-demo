@@ -1,0 +1,8 @@
+<view>
+    <maui-image width='100' height='100' src="h" radius=35></maui-image>
+
+    <maui-image width='100' height='100' src="https://picsum.photos/64/64" round></maui-image>
+
+    <maui-image width='100' height='100' src="https://picsum.photos/64/64" radius=35 round></maui-image>
+</view>
+

@@ -1,0 +1,10 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+	<template is="head" data="{{title: 'redirect'}}" />
+	<view class='wrapper navigatorPage'>
+		某个页面
+	</view>
+	<template is="foot" />
+</view>

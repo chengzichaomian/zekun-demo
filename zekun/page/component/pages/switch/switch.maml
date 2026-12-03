@@ -1,0 +1,39 @@
+<import src='../../../common/head.maml' />
+<import src='../../../common/foot.maml' />
+
+<view class='container'>
+  <template is='head' data="{{title: 'switch'}}"/>
+
+  <view class='page-body'>
+    <view class='page-section page-section-gap'>
+      <view class='page-section-title'>默认switch样式</view>
+      <view class='body-view'>
+        <switch id='switch1' bindchange='switch1Change'/>
+      </view>
+      <view ma:if="{{isClicked}}" class='test-span'>switch bind change</view>
+    </view>
+	<view class='page-section page-section-gap'>
+      <view class='page-section-title'>checkbox样式</view>
+      <view class='body-view'>
+        <switch id='switch2' checked bindchange='switch2Change' type='checkbox'/>
+      </view>
+    </view>
+    <view class='page-section page-section-gap'>
+      <view class='page-section-title'>自定义switch颜色</view>
+      <view class='body-view'>
+        <switch id='switch3' checked color='#000000'/>
+        <switch id='switch4' checked type='checkbox' color='#000000'/>
+      </view>
+    </view>
+    <view class='page-section page-section-gap'>
+      <view class='page-section-title'>禁用switch</view>
+      <view class='body-view'>
+        <switch id='switch5' checked disabled/>
+        <switch id='switch6' type='checkbox' checked disabled/>
+      </view>
+    </view>
+  </view>
+
+  <template is='foot' />
+</view>
+

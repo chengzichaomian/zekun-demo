@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "复选框",
+  "usingComponents": {
+    "maui-checkbox": "../../components/checkbox/index",
+    "maui-checkbox-group": "../../components/checkbox-group/index"
+  }
+}

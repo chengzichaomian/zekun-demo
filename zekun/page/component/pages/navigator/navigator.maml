@@ -1,0 +1,28 @@
+<import src="../../../common/head.maml"/>
+<import src="../../../common/foot.maml"/>
+
+<view class="container">
+	<template is="head" data="{{title: 'navigator'}}" />
+
+	<view class="page-body">
+		<view class="btn-area">
+			<navigator url="navigate" class="navigator">
+				<button type="default">navigateTo页面1</button>
+			</navigator>
+			<navigator  url="redirect" class="navigator"  open-type="redirect" hover-class="other-navigator-hover">
+				<button type="default">redirectTo到页面2</button>
+			</navigator>
+			<navigator url="/page/tabbar/component/index" class="navigator"  open-type="switchTab" hover-class="custom-navigator-hover">
+				<button type="default">switchTab</button>
+			</navigator>
+			<navigator url="reLaunch" open-type="reLaunch" class="navigator" >
+				<button type="default">reLaunch到页面3</button>
+			</navigator>
+			<navigator open-type="navigateBack" class="navigator"  delta='1'>
+				<button type="default">返回</button>
+			</navigator>
+		</view>
+	</view>
+
+	<template is="foot" />
+</view>

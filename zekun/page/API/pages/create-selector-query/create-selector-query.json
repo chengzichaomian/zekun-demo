@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "获取MAML节点信息",
+  "usingComponents": {
+    "customComponent": "/component/custom-component/custom-component"
+  }
+}

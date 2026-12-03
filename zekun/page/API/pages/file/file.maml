@@ -1,0 +1,42 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+  <template is="head" data="{{title: 'saveFile'}}"/>
+
+  <view class="page-body">
+    <view class="page-section">
+      <view class="page-body-info">
+        <block ma:if="{{tempFilePath != ''}}">
+          <image src="{{tempFilePath}}" class="image" mode="aspectFit"></image>
+        </block>
+        <block ma:if="{{tempFilePath === '' && savedFilePath != ''}}">
+          <image src="{{savedFilePath}}" class="image" mode="aspectFit"></image>
+        </block>
+        <block ma:if="{{tempFilePath === '' && savedFilePath === ''}}">
+          <view class="image-plus image-plus-nb" bindtap="chooseImage">
+            <view class="image-plus-horizontal"></view>
+            <view class="image-plus-vertical"></view>
+          </view>
+          <view class="image-plus-text">请选择文件</view>
+        </block>
+      </view>
+      
+      <view class="btn-area">
+        <button type="primary" bindtap="saveFile">保存文件</button>
+        <button bindtap="clear">clear</button>
+        <button type="primary" bindtap="getFileInfo">获取文件信息</button>
+        <button type="primary" bindtap="getSavedFileInfo">获取本地文件信息</button>
+        <button type="primary" bindtap="getSavedFileList">获取本地文件列表</button>
+        <button type="primary"  bindtap="removeSavedFile">删除本地缓存文件</button>
+      </view>
+
+      <view class="text-area">
+          <view>detail</view>
+          <text>{{detail}}</text>
+      </view>
+    </view> 
+  </view>
+
+  <template is="foot" />
+</view>

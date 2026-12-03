@@ -1,0 +1,18 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+  <template is="head" data="{{title: 'openDocument'}}"/>
+
+  <view class="page-body">
+    <view class="page-section">
+        <button type="primary" bindtap="openDocument">打开文件</button>
+    </view> 
+    <view class="body-view">
+      <text>切换公网</text>
+      <switch checked="{{isPublicNet}}" bindchange="isPublicNetChange"/>
+    </view>
+  </view>
+
+  <template is="foot" />
+</view>

@@ -1,0 +1,31 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'ma.yourTargetApiName'}}" />
+    <view class="page-body">
+        <view class="page-section-title">api参数</view>
+        <view class="weui-cells weui-cells_after-title page-section-following">
+            <!-- 自定义上报的性能指标 -->
+            <block ma:for="{{yourTargetApiNameDataInputs}}" ma:key="{{item.prop}}">
+                <view class="weui-cell weui-cell_input">
+                    <view class="weui-cell__hd">
+                        <view class="weui-label">{{item.label}}</view>
+                    </view>
+                    <view class="weui-cell__bd">
+                        <input id="{{item.prop}}" bindinput="_bindInput" class="weui-input" type="{{item.type || 'text'}}" placeholder="{{item.placeholder || '请输入'}}" name="{{item.prop}}" model:value="{{yourTargetApiNameData[item.prop]}}" data-target-obj="yourTargetApiNameData" data-target-prop="{{item.prop}}" data-input-config="{{item}}"></input>
+                    </view>
+                </view>
+            </block>
+        </view>
+        <view class="page-section-title">基本操作</view>
+        <view class="btn-area">
+            <button class="your-api-btn" bindtap="yourTargetApiName" type='primary'>执行yourTargetApiName</button>
+        </view>
+    </view>
+    <view class="text-box" scroll-y="true">
+        <text space="emsp" class="api-result">{{apiResult}}</text>
+    </view>
+    <template is="foot" />
+</view>
+

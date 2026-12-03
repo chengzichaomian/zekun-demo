@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "radio",
+  "usingComponents": {
+    "maui-radio": "../../components/radio/index",
+    "maui-radio-group": "../../components/radio-group/index"
+  }
+}

@@ -1,0 +1,8 @@
+@import '../../../common/lib/weui.mass';
+
+.page-section {
+  margin-bottom: 20rpx;
+}
+.placeholderclass {
+  font-weight: 600;
+}

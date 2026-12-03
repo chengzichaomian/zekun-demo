@@ -1,0 +1,31 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'ma.navigateToMiniProgram'}}" />
+    <view class="page-body">
+        <view class="weui-cells weui-cells_after-title page-section-following">
+            <!-- 自定义上报的性能指标 -->
+            <block ma:for="{{navigateToMiniProgramDataInputs}}" ma:key="{{item.prop}}">
+                <view class="weui-cell weui-cell_input">
+                    <view class="weui-cell__hd">
+                        <view class="weui-label">{{item.label}}</view>
+                    </view>
+                    <view class="weui-cell__bd">
+                        <input id="{{item.prop}}" bindinput="bindInput" class="weui-input" type="{{item.type || 'text'}}" placeholder="{{item.placeholder || '请输入'}}" name="{{item.prop}}" model:value="{{navigateToMiniProgramData[item.prop]}}" data-target-obj="navigateToMiniProgramData" data-target-prop="{{item.prop}}" data-input-config="{{item}}"></input>
+                    </view>
+                </view>
+            </block>
+        </view>
+        <view class="btn-area">
+            <button class="hellow-world valid-params" bindtap="navigateToMiniProgram" type='primary'>执行navigateToMiniProgram事件</button>
+            <button class="hellow-world no-params" bindtap="noParamsNavigateToMiniProgram" type='warn'>执行事件，不传必须的参数</button>
+            <button class="hellow-world invalid-params" bindtap="invalidParamsNavigateToMiniProgram" type='warn'>执行事件，参数类型不合法</button>
+        </view>
+    </view>
+    <view class="text-box" scroll-y="true">
+        <text space="emsp" class="api-result">{{apiResult}}</text>
+    </view>
+    <template is="foot" />
+</view>
+

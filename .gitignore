@@ -1,0 +1,20 @@
+# ---- 小程序开发者工具 / 运行时产物 ----
+node_modules/
+.zekun/
+dist/
+build/
+*.log
+
+# ---- 系统与 IDE ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# ---- 备份快照（本地保留，不入库）----
+*-backup-*/
+
+# ---- 一次性校验脚本（按需保留）----
+tools/check*.py
+tools/fixbom.py

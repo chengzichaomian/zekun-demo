@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "detailItem": "/component/detailItem/index"
+  }
+}

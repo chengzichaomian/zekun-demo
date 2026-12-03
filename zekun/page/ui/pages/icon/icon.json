@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "",
+  "usingComponents": {
+    "maui-icon": "../../components/icon/index"
+  }
+}

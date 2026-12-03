@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "",
+  "usingComponents": {
+    "relation": "/component/relation/relation",
+    "relationItem": "/component/relationItem/relationItem",
+    "relationChild": "/component/relationChild/relationChild"
+  }
+}

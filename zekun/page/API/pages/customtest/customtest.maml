@@ -1,0 +1,25 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: '自定义API测试1'}}" />
+
+    <view class="page-section-title">执行结果</view>
+    <view class="text-box" scroll-y="true">
+        <text space="emsp" class="api-result">{{apiResult}}</text>
+    </view>
+    <view class="page-section-title">IOS自定义API打开小程序</view>
+    <view class="page-body">
+        <view class="btn-area">
+            <button bindtap="startParent">拉起id为parent名称为jump_1的小程序</button>
+            <button bindtap="startSon">拉起id为Son名称为jump_2的小程序</button>
+            <button bindtap="startGrandSon">拉起id为GrandSon名称为jump_3的小程序</button>
+            <button bindtap="checkPermissionAuth_ios">ios自定义权限apicheckPermissionAuth</button>
+        </view>
+    </view>
+
+
+
+    <template is="foot" />
+</view>
+

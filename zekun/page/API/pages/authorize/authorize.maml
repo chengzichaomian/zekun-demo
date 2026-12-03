@@ -1,0 +1,39 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: '授权管理'}}" />
+
+    <view class="page-section-title">执行结果</view>
+    <view class="text-box" scroll-y="true">
+        <text space="emsp" class="api-result">{{apiResult}}</text>
+    </view>
+    <view class="page-section-title">取消小程全部授权</view>
+    <view class="page-body">
+        <view class="btn-area">
+            <button class="deauthorize valid-params" bindtap="deauthorize" type='primary'>deauthorize</button>
+        </view>
+    </view>
+    <view class="page-section-title">取消小程部分授权</view>
+    <view class="page-body">
+        <view class="btn-area">
+            <button class="cancelAuthorize valid-params" bindtap="cancelAuthorize" type='primary'>cancelAuthorize</button>
+        </view>
+    </view>
+    <view class="page-section-title">选取权限</view>
+    <view class="page-body">
+        <view class="weui-cells weui-cells_after-title">
+            <checkbox-group bindchange="_checkboxChange">
+                <label class="weui-cell weui-check__label" ma:for="{{items}}" ma:key="{{item.value}}">
+                    <view class="weui-cell__hd">
+                        <checkbox class="checkbox-{{item.value}}" value="{{item.value}}" checked="{{item.checked}}" color="pink" />
+                    </view>
+                    <view class="weui-cell__bd">{{item.name}}</view>
+                </label>
+            </checkbox-group>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

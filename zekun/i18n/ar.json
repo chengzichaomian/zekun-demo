@@ -1,0 +1,23 @@
+{
+    "confirm": "نعم",
+    "cancel": "إلغاء",
+    "test": "رسالة مقدمة",
+    "test2": "رسالة مقدمة ثانية، {label}، {label2}",
+    "nested": "رسالة متداخلة: {test}",
+    "nested2": "رسالة متداخلة ثانية: {obj.nested.value}",
+    "toggle": "تبديل اللغة",
+    "navigate": "اذهب إلى",
+    "window.title": "دولي",
+    "log": "سجل",
+    "cancelEvent": "إلغاء المستمع مع تغيير اللغة",
+    "selectTest": "{gender, select, male {ذكر} female {أنثى} other {أخرى}}",
+    "selectTestNest": "{mood, select, good {{how} رائع!} sad {{how} حزين.} other {أخرى!}}",
+    "component": "مكونة",
+    "ui": "واجهة المكونة",
+    "api": "واجهة برمجة التطبيقات",
+    "framework": "إطار عمل",
+    "changeLanguage": "تغيير اللغة",
+    "showModal": "عرض النموذج",
+    "index.test": "اختياري",
+    "navigate2": "تنقل 2"
+}

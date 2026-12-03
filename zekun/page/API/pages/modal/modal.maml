@@ -1,0 +1,22 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+<view class="container">
+    <template is="head" data="{{title: 'showModal'}}" />
+
+    <view class="page-body">
+        <view class="btn-area">
+            <button class="showModal" bindtap="modalSuccess" type='primary'>模态对话框</button>
+            <button class="showModal2" bindtap="showModal2" type='primary'>confirmText超过四个字</button>
+            <button class="showModalEditable" bindtap="showModalEditable" type='primary'>editable为true时</button>
+        </view>
+        <view ma:if="{{!!info}}" class='result'>
+            <text class="result">{{info}}</text>
+        </view>
+        <!-- <view ma:if="{{!!complete}}" class='result'>
+            <text space="nbsp">{{complete}}</text>
+        </view> -->
+    </view>
+
+    <template is="foot" />
+</view>
+

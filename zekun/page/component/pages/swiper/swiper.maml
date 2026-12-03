@@ -1,0 +1,49 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+	<template is="head" data="{{title: 'swiper'}}" />
+
+	<view class="page-body">
+		<view class="page-section page-section-spacing swiper page-swiper">
+			<swiper indicator-dots="{{indicatorDots}}" indicator-active-color="{{indicatorActiveColor}}" indicator-color="{{indicatorColor}}" autoplay="{{autoplay}}" circular="{{circular}}" interval="{{interval}}" easingFunction="{{easingFunction}}" duration="{{duration}}" vertical="{{vertical}}">
+				<block ma:for="{{background}}" ma:key="*this">
+					<swiper-item>
+						<view class="swiper-item {{item}}"></view>
+					</swiper-item>
+				</block>
+			</swiper>
+		</view>
+		<view class="page-section" style="margin-top: 40rpx;margin-bottom: 0;">
+			<view class="weui-cells weui-cells_after-title">
+				<view class="weui-cell weui-cell_switch">
+					<view class="weui-cell__bd">指示点</view>
+					<view class="weui-cell__ft swiper-dot">
+						<switch checked="{{indicatorDots}}" bindchange="changeIndicatorDots" />
+					</view>
+				</view>
+				<view class="weui-cell weui-cell_switch">
+					<view class="weui-cell__bd">自动播放</view>
+					<view class="weui-cell__ft swiper-autoplay">
+						<switch checked="{{autoplay}}" bindchange="changeAutoplay" />
+					</view>
+				</view>
+			</view>
+		</view>
+
+		<view class="page-section page-section-spacing">
+			<view class="page-section-title">
+				<text>幻灯片切换时长(ms)</text>
+				<text class="info">{{duration}}</text>
+			</view>
+			<slider class="swiper-duration" bindchange="durationChange" value="{{duration}}" min="500" max="2000" />
+			<view class="page-section-title">
+				<text>自动播放间隔时长(ms)</text>
+				<text class="info">{{interval}}</text>
+			</view>
+			<slider class="swiper-interval" bindchange="intervalChange" value="{{interval}}" min="2000" max="10000" />
+		</view>
+	</view>
+
+	<template is="foot" />
+</view>

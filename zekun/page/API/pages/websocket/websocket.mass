@@ -1,0 +1,17 @@
+@import '../../../common/lib/weui.mass';
+
+.my-cell {
+    align-items: baseline;
+    flex-direction: column;
+}
+
+.my-weui-cell__ft {
+    word-break: break-all;
+    text-align: left;
+}
+
+/* .my-uploader {
+    float: none;
+    margin-left: 38%;
+    margin-top: 30px;
+} */

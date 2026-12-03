@@ -1,0 +1,8 @@
+<import src="../../page/common/head.maml" />
+
+<view>
+    <button bindtap="trigger">
+        子组件的子组件
+    </button>
+</view>
+

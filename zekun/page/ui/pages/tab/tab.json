@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "tabs",
+  "usingComponents": {
+    "maui-tabs": "../../components/tabs/index",
+    "maui-tab": "../../components/tab/index"
+  }
+}

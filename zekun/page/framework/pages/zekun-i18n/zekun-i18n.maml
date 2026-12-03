@@ -1,0 +1,42 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class='container' style='text-align:center'>
+    <template is="head" data="{{title: i18n.t('window.title')}}" />
+    <view class="page-body">
+        <view>Current locale: {{ i18n.getLocale() }}</view>
+        <view>{{ i18n.t('test') }}</view>
+        <view>{{ i18n.t('test2', { label: 'sample', label2: value }) }}</view>
+        <view>{{ i18n.t('nested', { test: i18n.t('test') }) }}</view>
+        <view>{{ i18n.t('nested2',value2) }}</view>
+        <view>{{ i18n.t('index.test') }}</view>
+        <view class='buttonArea'>
+            <button bindtap="toggleLocale">{{ i18n.t('toggle') }}</button>
+            <button bindtap="nativate">{{ i18n.t('navigate') }}</button>
+            <button bindtap="nativate">{{ i18n.t('navigate2') }}</button>
+            <button bindtap="cancel">{{ i18n.t('cancelEvent') }}</button>
+            <view class="weui-cell__bd">
+                <input class="weui-input" style="border: 1px solid black;box-sizing:border-box" placeholder="输入国际化语言" type="text" model:value="{{language}}"></input>
+            </view>
+            <view>[ 'zh-CN','en-US', 'am', 'my-MM', 'my-rMM', 'om', 'ti', 'ur' ]</view>
+            <button bindtap="changeLanguage">{{ i18n.t('changeLanguage') }}</button>
+            <button bindtap="showModal">{{ i18n.t('showModal') }}</button>
+        </view>
+        <view class="page-section">
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input" style="height:46px">
+                    <view class="weui-cell__hd">
+                        <view class="weui-label">select选择</view>
+                    </view>
+                    <view class="weui-cell__bd">
+                        <picker name="picker" headerText="select选择" cancel-text="{{ i18n.t('cancel') }}" confirm-text="{{ i18n.t('confirm') }}" value="{{index}}" range="{{array}}" bindchange="bindPickerChange">
+                            <view>{{array[index]}}</view>
+                        </picker>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <template is="foot" />
+</view>
+

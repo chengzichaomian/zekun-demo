@@ -1,0 +1,24 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'picker-view'}}" />
+    <view class='content'>
+        <view id="date">{{year}}年{{month}}月{{day}}日</view>
+        <picker-view class="pickerView" indicator-class="indicatorClass" indicator-style="height: 50px;" mask-class="maskClass" mask-style="background-color: #cd2b2b" value="{{value}}" bindchange="bindChange" bindpickstart="bindpickstart" bindpickend="bindpickend">
+            <picker-view-column>
+                <view ma:for="{{years}}" ma:key="{{ item }}" style="line-height: 50px">{{item}}年</view>
+            </picker-view-column>
+            <picker-view-column>
+                <view ma:for="{{months}}" ma:key="{{ item }}" style="line-height: 50px">{{item}}月</view>
+            </picker-view-column>
+            <picker-view-column>
+                <view ma:for="{{days}}" ma:key="{{ item }}" style="line-height: 50px">{{item}}日</view>
+            </picker-view-column>
+        </picker-view>
+        <view id="bindpickstart">bindpickstart count: {{ bindpickstartCount }}</view>
+        <view id="bindpickend">bindpickend count: {{ bindpickendCount }}</view>
+    </view>
+    <template is="foot" />
+</view>
+

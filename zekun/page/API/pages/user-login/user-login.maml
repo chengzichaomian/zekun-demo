@@ -1,0 +1,48 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: '用户登录'}}" />
+    <view class="page-section-title">头像</view>
+    <view class="page-section-ctn">
+        <image style="width: 132px; height: 132px;" class="image-widthFix" src="{{userInfo.avatarUrl}}" mode="widthFix" />
+    </view>
+    <view class="page-section-title">执行结果</view>
+    <view class="text-box" scroll-y="true">
+        <text space="emsp" class="api-result">{{apiResult}}</text>
+    </view>
+    <view class="page-section-title">获取登录凭证</view>
+    <view class="page-body">
+        <view class="btn-area">
+            <button class="getAuthCode valid-params" bindtap="getAuthCode" type='primary'>getAuthCode</button>
+        </view>
+    </view>
+    <view class="page-section-title">获取用户信息</view>
+    <view class="page-body">
+        <view class="btn-area">
+            <button class="getOpenUserInfo valid-params" bindtap="getOpenUserInfo" type='primary'>getOpenUserInfo</button>
+        </view>
+    </view>
+    <view class="page-section-title">自动登录</view>
+    <view class="page-body">
+        <view class="btn-area">
+            <button class="autoLogin valid-params" bindtap="autoLogin" type='primary'>autoLogin</button>
+        </view>
+    </view>
+    <view class="page-section-title">选取权限</view>
+    <view class="page-body">
+        <view class="weui-cells weui-cells_after-title">
+            <checkbox-group bindchange="_checkboxChange">
+                <label class="weui-cell weui-check__label" ma:for="{{items}}" ma:key="{{item.value}}">
+                    <view class="weui-cell__hd">
+                        <checkbox class="checkbox-{{item.value}}" value="{{item.value}}" checked="{{item.checked}}" color="pink" />
+                    </view>
+                    <view class="weui-cell__bd">{{item.name}}</view>
+                </label>
+            </checkbox-group>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

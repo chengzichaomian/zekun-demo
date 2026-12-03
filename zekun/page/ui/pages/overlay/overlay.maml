@@ -1,0 +1,7 @@
+<view>
+    <button type="primary" bindtap="onClickShow">显示遮罩层</button>
+    <maui-overlay show="{{ show }}" bindtap="onClickHide">
+        <view class="testSlot">1111</view>
+    </maui-overlay>
+</view>
+

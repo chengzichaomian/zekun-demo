@@ -1,0 +1,20 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'request'}}" />
+
+    <view class="page-body">
+        <view class="page-body-wording">
+            <text class="page-body-text">
+                {{text}}
+            </text>
+        </view>
+        <view class="btn-area">
+            <button class="getRequest" bindtap="makeRequest" type="primary" disabled="{{buttonDisabled}}" loading="{{loading}}">request(GET) - get location</button>
+            <button class="postRequest" bindtap="makePostRequest" type="primary" disabled="{{buttonPostDisabled}}" loading="{{PostLoading}}">request(POST)- get token</button>
+        </view>
+    </view>
+    <template is="foot" />
+</view>
+

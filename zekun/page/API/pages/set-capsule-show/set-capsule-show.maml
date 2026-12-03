@@ -1,0 +1,19 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'ma.setCapsuleShow'}}" />
+    <view class="page-body">
+        <view class="btn-area">
+            <button class="capsule-show isShow-true" bindtap="capsuleShowTrue" type='primary'>设置胶囊显示</button>
+            <button class="capsule-show isShow-false" bindtap="capsuleShowFalse" type='primary'>设置胶囊不显示</button>
+            <button class="capsule-show invalid-param-type" bindtap="invalidParamSetCapsuleShow" type='warn'>胶囊isShow为非法类型string</button>
+        </view>
+    </view>
+    <view class="text-box" scroll-y="true">
+        <text space="emsp" class="api-result">{{apiResult}}</text>
+    </view>
+
+    <template is="foot" />
+</view>
+

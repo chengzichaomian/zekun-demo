@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Toast",
+  "usingComponents": {
+    "maui-toast": "../../components/toast/index"
+  }
+}

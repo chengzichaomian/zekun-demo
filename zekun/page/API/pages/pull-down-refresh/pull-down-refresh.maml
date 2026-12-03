@@ -1,0 +1,14 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+<view class="container">
+	<template is="head" data="{{title: 'pullDownRefresh'}}" />
+
+	<view class="page-body">
+		<view class="btn-area">
+			<button class="startPullDownRefresh" bindtap="startPullDownRefresh">下拉刷新</button>
+      <button class="stopPullDownRefresh" bindtap="stopPullDownRefresh">停止下拉刷新</button>
+		</view>
+	</view>
+
+	<template is="foot" />
+</view>

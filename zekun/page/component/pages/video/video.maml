@@ -1,0 +1,44 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+	<template is="head" data="{{title: 'video'}}" />
+	<view class="page-body">
+  <view class="page-section tc">
+    <video id="myVideo"  
+    src="{{src}}" 
+    autoplay="{{autoplay}}"
+    loop="{{loop}}"
+    hidden="{{hidden}}"
+    controls="{{controls}}"
+    objectFit="{{objectFit}}"
+    poster="{{poster}}"
+    muted="{{muted}}"
+    binderror="binderror" 
+    bindtimeupdate="bindtimeupdate" 
+    bindplay="bindplay" 
+    bindpause="bindpause"
+    bindended="bindended"></video>
+  
+    
+    <view class="weui-cells">
+      <view class="weui-cell weui-cell_input">
+        <view class="weui-cell__hd">
+          <view class="weui-label">跳转位置</view>
+        </view>
+        <view class="weui-cell__bd">
+          <input bindinput="bindInput" class="weui-input" value="{{position}}" type="text" placeholder="在此处输入指定位置" 
+          adjustPosition="false"/>
+        </view>
+      </view>
+    </view>
+    <view class="btn-area">
+      <button bindtap="play" class="page-body-button play" type="primary">播放</button>
+      <button bindtap="pause" class="page-body-button pause" type="primary">暂停</button>
+      <button bindtap="seek" class="page-body-button seek" type="primary">跳转到指定位置(单位：秒)</button>
+      <button bindtap="stop" class="page-body-button stop" type="primary">停止</button>
+    </view>
+  </view>
+	</view>
+	<template is="foot" />
+</view>

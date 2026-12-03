@@ -1,0 +1,44 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'Camera'}}" />
+
+    <camera device-position="{{position}}" flash="{{flash}}" style="width: 100%; height: 300px;" binderror="error" bindstop="stop" bindinitdone="initdone" bindrecorderror="recorderror"></camera>
+    <slider id="slider2" value="1" bindchange="slider2change" max="{{sliderMax}}" show-value step="1" style="margin-top:50px ;" />
+
+    <view class="button-group">
+        <button class='takephoto' type="primary" bindtap="takePhoto">拍照</button>
+        <button class='takephoto' type="primary" bindtap="startRecord">录像</button>
+        <button class='takephoto' type="primary" bindtap="stopRecord">停止录像</button>
+    </view>
+
+    <view class="button-group">
+        <button class='takephoto' type="primary" bindtap="takePosition">切换摄像头</button>
+        <button class='takephoto' type="primary" bindtap="takeFlash">打开闪光灯</button>
+    </view>
+
+    <view class="button-group">
+        <button class='takephoto' type="primary" bindtap="login">login</button>
+        <button class='takephoto' type="primary" bindtap="getUserInfo">getUserInfo</button>
+        <button class='takephoto' type="primary" bindtap="requestPayment">requestPayment</button>
+    </view>
+
+    <view class="button-group">
+        <button class='takephoto' type="primary" bindtap="sdkVer">sdkVer</button>
+        <button class='takephoto' type="primary" bindtap="logPath">logPath</button>
+        <button class='takephoto' type="primary" bindtap="startPay">startPay</button>
+        <button class='takephoto' type="primary" bindtap="check">check</button>
+    </view>
+
+    <view class="page-body-info page-section-gap info-text page-section-following">
+        <view class="page-body-title page-section-title">执行结果</view>
+        <text class="page-body-text-screen-brightness">{{info}}</text>
+    </view>
+
+    <view>预览</view>
+    <image style="width: 100%; height: 300px;" src="{{src}}"></image>
+    <video src="{{videoSrc}}" style="width: 100%; height: 300px;"></video>
+    <template is="foot" />
+</view>
+

@@ -1,0 +1,12 @@
+<import src="../../../common/head.maml"/>
+<import src="../../../common/foot.maml"/>
+
+<view class="container">
+	<template is="head" data="{{title: 'reLaunch'}}" />
+			<view class="page-body">
+	<view>
+		页面3
+	</view>
+		</view>
+		<template is="foot" />
+</view>

@@ -1,0 +1,26 @@
+<view>
+    <view ma:for="{{toastList}}" ma:for-item="item" ma:key="item.name">
+        <view class="zekun_demo_title">{{item.title}}</view>
+        <view class="zekun_demo_card">
+            <view ma:for="{{item.options}}" ma:for-item="opt" ma:key="opt.name" bindtap="selectToast" data-type="{{opt.type}}" hover-class="zekun_demo_click">
+                <view class="zekun_form_item">
+                    <view class="zekun_cell">
+                        <view>{{opt.name}}</view>
+                        <view class="navigator-arrow"></view>
+                    </view>
+                    <view class="underLine"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+
+
+
+    <maui-toast ma:if="{{currentType == 'text'}}" type="text" message="文字提示1111\r\n111111" duration=0 forbidClick=true>112312312</maui-toast>
+    <maui-toast ma:if="{{currentType == 'html'}}" type="html" message="<button>111</button>" mask duration="{{duration}}"></maui-toast>
+    <maui-toast ma:if="{{currentType == 'loading'}}" type="loading" message="加载提示" duration="{{duration}}"></maui-toast>
+    <maui-toast ma:if="{{currentType == 'success'}}" type="success" message="成功文案" duration="{{duration}}"></maui-toast>
+    <maui-toast ma:if="{{currentType == 'fail'}}" type="fail" message="失败文案" duration="{{duration}}"></maui-toast>
+    <maui-toast ma:if="{{currentType == 'changing'}}" type="loading" message="倒计时{{loadingTime}}秒" duration="{{duration}}" loadingType="spinner"></maui-toast>
+</view>
+

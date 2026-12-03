@@ -1,0 +1,30 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'canIUse'}}" />
+
+    <view class="page-body">
+        <view class="btn-area">
+            <view class="body-center contentAPI"> API结果是:{{success}} </view>
+            <button class="popapi1" bindtap="popapi1" type='primary'>request.object.method.GET</button>
+            <button class="popapi2" bindtap="popapi2" type='primary'>request.object.method.OPTI</button>
+            <button class="popapi3" bindtap="popapi3" type='primary'>request.object.method</button>
+            <button class="popapi4" bindtap="popapi4" type='primary'>request.object.meth</button>
+            <button class="popapi5" bindtap="popapi5" type='primary'>request.object</button>
+            <button class="popapi6" bindtap="popapi6" type='primary'>request.obj</button>
+            <button class="popapi7" bindtap="popapi7" type='primary'>request</button>
+            <button class="popapi8" bindtap="popapi8" type='primary'>reque</button>
+            <view class="body-center contentBtn"> 组件结果是:{{popcom}} </view>
+            <button class="popcom1" bindtap="popcom1" type='primary'>button.size.default</button>
+            <button class="popcom2" bindtap="popcom2" type='primary'>button.size.defau</button>
+            <button class="popcom3" bindtap="popcom3" type='primary'>button.size</button>
+            <button class="popcom4" bindtap="popcom4" type='primary'>button.si</button>
+            <button class="popcom5" bindtap="popcom5" type='primary'>button</button>
+            <button class="popcom6" bindtap="popcom6" type='primary'>butt</button>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

@@ -1,0 +1,26 @@
+button {
+  margin-top: 30rpx;
+  margin-bottom: 30rpx;
+}
+.button-sp-area {
+  margin: 0 auto;
+  width: 60%;
+}
+.mini-btn {
+  margin-right: 10rpx;
+}
+.hoverclass {
+  background-color: rgb(141, 238, 154);
+}
+.container {
+  background-color: #f0f8ff;
+}
+.van-button--active:before {
+  opacity: 0.15;
+}
+.button-class {
+  width: 200px;
+}
+.background-class {
+  color: red;
+}

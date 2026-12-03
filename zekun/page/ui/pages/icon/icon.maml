@@ -1,0 +1,9 @@
+<view>
+    <div style="display: flex;flex-direction: row;flex-wrap: wrap;">
+        <div ma:for="{{icons}}" ma:key='{{icons}}' ma:for-item="icon" style="display: flex;flex-direction: column;align-items: center;width: 25%">
+            <maui-icon color="red" name="{{icon}}" size='35' bindclick="testClick" customStyle="margin-top: 20px" dot></maui-icon>
+            <text style="margin-top: -5px; font-size: 14px;word-break: break-all;">{{icon}}</text>
+        </div>
+    </div>
+</view>
+

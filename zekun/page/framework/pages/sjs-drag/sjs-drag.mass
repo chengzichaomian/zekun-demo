@@ -1,0 +1,17 @@
+/*mass注释测试*/
+#icon-navigate {
+  position: absolute; 
+  right: 13vw;
+  top: 3vw;
+}
+
+.liveMove {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  z-index: 100;
+}
+.liveEnter-img {
+  width: 100px;
+  height: 100px;
+}

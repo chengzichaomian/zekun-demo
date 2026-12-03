@@ -1,0 +1,12 @@
+.image {
+  width: 100%;
+  height: 330px;
+}
+.page-body-info {
+  display: flex;
+  box-sizing: border-box;
+  padding: 15px;
+  height: 410px;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "Tag",
+  "usingComponents": {
+    "maui-tag": "../../components/tag/index",
+    "maui-cell": "../../components/cell/index",
+    "maui-cell-group": "../../components/cell-group/index"
+  }
+}

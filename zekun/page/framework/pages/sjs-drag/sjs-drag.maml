@@ -1,0 +1,22 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+	<template is="head" data="{{title: 'sjs应用：拖拽处理'}}" />
+    <sjs module="comm" src="../../../util/common.sjs" />
+    <view class="enterLive liveMove" style="top:202px;left:100px"
+        bind:touchstart="{{comm.liveTouchmove}}" bind:touchmove="{{comm.liveTouchmove}}" bind:touchend="{{comm.liveTouchmove}}">
+        <view class="live-block" bind:tap="{{comm.clickLive}}" style="border:1px solid blue">
+            <image class="liveEnter-img"  mode="aspectFit" src="../../../../image/demo.jpg" />
+        </view>
+    </view>
+
+    <view class="enterLive liveMove"
+      data-maxWidth="{{windowWidth}}" data-maxHeight="{{windowHeight}}"
+      bind:touchstart="liveTouchmove" bind:touchmove="liveTouchmove" bind:touchend="liveTouchmove" style="{{style}}">
+      <view class="live-block" catch:tap="{{comm.clickLive}}" style="border:1px solid red">
+          <image class="liveEnter-img"  mode="aspectFit" src="../../../../image/demo.jpg" />
+      </view>
+    </view>
+	<template is="foot" />
+</view>

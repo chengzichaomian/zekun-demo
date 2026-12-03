@@ -1,0 +1,44 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+  <template is="head" data="{{title: 'audio'}}"/>
+
+  <view class="page-body">
+    <view class="page-section page-section-gap" style="text-align: center;">
+      <audio style="text-align: left" 
+      id="myAudio"
+      src="{{src}}" 
+      loop="{{loop}}"
+      poster="{{poster}}" 
+      name="{{name}}" 
+      author="{{author}}" 
+      controls="{{controls}}"
+      bindplay="bindplay" 
+      bindpause="bindpause"
+      bindtimeupdate="bindtimeupdate"
+      bindended="bindended"
+      binderror="binderror"></audio>
+    </view>
+  </view>
+  <view class="section section_gap">
+    <text class="section__title">播放</text>
+    <view class="body-view playbutton">
+      <button bindtap="playAudio">播放</button>
+    </view>
+  </view>
+  <view class="section section_gap">
+    <text class="section__title">暂停</text>
+    <view class="body-view pausebutton">
+      <button bindtap="pauseAudio">暂停</button>
+    </view>
+  </view>
+
+  <view class="section section_gap">
+    <text class="section__title">进度跳转</text>
+    <view class="body-view seekbutton">
+      <button bindtap="seekAudio">跳转到30秒</button>
+    </view>
+  </view>
+  <template is="foot" />
+</view>

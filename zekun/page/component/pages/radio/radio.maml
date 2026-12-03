@@ -1,0 +1,41 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+<view class="container">
+    <template is="head" data="{{title: 'radio'}}" />
+
+    <view class="page-body">
+        <view class="page-section page-section-gap">
+            <view class="page-section-title">默认样式</view>
+            <label class="radio">
+                <radio class="radio1" value="r1" checked="true" />选中
+            </label>
+            <label class="radio">
+                <radio class="radio2" value="r2" />未选中
+            </label>
+            <label class="radio">
+                <radio class="radio3" value="r3" disabled />被禁用
+            </label>
+            <label class="radio">
+                <radio class="radio4" value="r4" disabled='123' checked="456" color="red123" />非法属性
+            </label>
+        </view>
+
+
+        <view class="page-section">
+            <view class="page-section-title">推荐展示样式</view>
+            <view class="weui-cells weui-cells_after-title">
+                <radio-group bindchange="radioChange">
+                    <label class="weui-cell weui-check__label" ma:for="{{items}}" ma:key="{{item.value}}">
+                        <view class="weui-cell__hd">
+                            <radio class="radio-{{item.value}}" value="{{item.value}}" checked="{{item.checked}}" color="pink" />
+                        </view>
+                        <view class="weui-cell__bd">{{item.name}}</view>
+                    </label>
+                </radio-group>
+            </view>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

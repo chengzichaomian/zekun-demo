@@ -1,0 +1,75 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'progress'}}" />
+
+    <view class="page-body">
+        <view>
+            默认样式
+        </view>
+        <view class="progress-box1">
+            <progress class="ma-progress1" fontSize="20" percent="20" show-info strokeWidth="2" />
+        </view>
+        <view>
+            绑定activeend事件,动画完成后调用
+        </view>
+        <view class="progress-box2">
+            <progress class="ma-progress2" percent="{{percent}}" bindactiveend="activeend" active show-info strokeWidth="4" />
+        </view>
+
+        <view>
+            可改变样式
+        </view>
+        <view class="progress-box3">
+            <progress class="ma-progress3" percent="60" active show-info strokeWidth="20" backgroundColor="yellow" activeColor="pink" borderRadius="80" />
+        </view>
+
+        <view>
+            动画从头播
+        </view>
+        <view class="progress-box4">
+            <progress class="ma-progress4" percent="{{percent}}" active show-info activeMode='backwards' duration="30" />
+        </view>
+
+        <view>
+            动画从上次结束点接着播
+        </view>
+
+        <view class="progress-box5">
+            <progress class="ma-progress5" percent="{{percent}}" active show-info activeMode='forwards' duration="30" />
+        </view>
+
+        <button class="progress-box6" bindtap='bindtap'>
+            改变progress
+        </button>
+        <view>
+            自动化测试1
+        </view>
+        <view class="progress-box7">
+            <progress class="ma-progress7" fontSize="20" active=false show-info="false" percent="20" strokeWidth="2" />
+        </view>
+        <view>
+            自动化测试2
+        </view>
+        <view class="progress-box8">
+            <progress class="ma-progress8" fontSize="40" show-info="abc" percent="20" strokeWidth="2" />
+        </view>
+        <view>
+            自动化测试3
+        </view>
+        <view class="progress-box9">
+            <progress class="ma-progress9" fontSize="20" percent="20" strokeWidth="2" />
+        </view>
+        <view>
+            自动化测试show-info临时
+        </view>
+        <view class="progress-box10">
+            <progress class="ma-progress10" fontSize="40" show-info="true" border-radius=10px percent="20" strokeWidth="2" />
+        </view>
+
+    </view>
+
+    <template is="foot" />
+</view>
+

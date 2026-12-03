@@ -1,0 +1,55 @@
+<view>
+    <view>基础用法</view>
+    <maui-checkbox-group value="{{ checkbox1 }}" data-key="checkbox1" bind:change="onChange">
+        <maui-checkbox name="1">复选框 1</maui-checkbox>
+        <maui-checkbox name="2">复选框 2</maui-checkbox>
+    </maui-checkbox-group>
+    <view>禁用所有状态</view>
+    <maui-checkbox-group disabled value="{{ checkbox2 }}" data-key="checkbox2" bind:change="onChange">
+        <maui-checkbox name="1">复选框 1</maui-checkbox>
+        <maui-checkbox name="2">复选框 2</maui-checkbox>
+    </maui-checkbox-group>
+    <view>自定义形状</view>
+    <maui-checkbox-group value="{{ checkbox3 }}" data-key="checkbox3" bind:change="onChange">
+        <maui-checkbox name="1" shape='square'>复选框 1</maui-checkbox>
+        <maui-checkbox name="2">复选框 2</maui-checkbox>
+    </maui-checkbox-group>
+    <view>自定义颜色</view>
+    <maui-checkbox-group value="{{ checkbox4 }}" data-key="checkbox4" bind:change="onChange">
+        <maui-checkbox name="1" checkedColor='red'>复选框 1</maui-checkbox>
+        <maui-checkbox name="2" checkedColor='red'>复选框 2</maui-checkbox>
+    </maui-checkbox-group>
+    <view>禁用文本点击</view>
+    <maui-checkbox-group value="{{ checkbox5 }}" data-key="checkbox5" bind:change="onChange">
+        <maui-checkbox name="1" label-disabled>复选框 1</maui-checkbox>
+        <maui-checkbox name="2" labelDisabled>复选框 2</maui-checkbox>
+    </maui-checkbox-group>
+    <view>禁用单一复选框</view>
+    <maui-checkbox-group value="{{ checkbox6 }}" data-key="checkbox2" bind:change="onChange">
+        <maui-checkbox name="1" disabled>复选框 1</maui-checkbox>
+        <maui-checkbox name="2">复选框 2</maui-checkbox>
+        <maui-checkbox name="3">复选框 3</maui-checkbox>
+    </maui-checkbox-group>
+    <view>文本位置变化</view>
+    <maui-checkbox-group value="{{ checkbox7 }}" data-key="checkbox7" bind:change="onChange">
+        <maui-checkbox name="1" label-position='right'>复选框 1</maui-checkbox>
+        <maui-checkbox name="2" labelPosition='left'>复选框 2</maui-checkbox>
+    </maui-checkbox-group>
+    <view>排列方向</view>
+    <maui-checkbox-group value="{{ checkbox8 }}" data-key="checkbox8" bind:change="onChange" direction='horizontal'>
+        <maui-checkbox name="1" label-position='right'>复选框 1</maui-checkbox>
+        <maui-checkbox name="2" labelPosition='left'>复选框 2</maui-checkbox>
+    </maui-checkbox-group>
+    <view>自定义icon及尺寸</view>
+    <maui-checkbox-group value="{{ checkbox9 }}" data-key="checkbox9" bind:change="onChange">
+        <maui-checkbox name="1" custom-icon="https://picsum.photos/64/64">复选框 1</maui-checkbox>
+        <maui-checkbox name="2" icon-size="30px">复选框 2</maui-checkbox>
+    </maui-checkbox-group>
+    <view>自定义复选框数量</view>
+    <maui-checkbox-group value="{{ checkbox10 }}" data-key="checkbox10" bind:change="onChange" max=0>
+        <maui-checkbox name="1">复选框 1</maui-checkbox>
+        <maui-checkbox name="2">复选框 2</maui-checkbox>
+        <maui-checkbox name="3">复选框 3</maui-checkbox>
+    </maui-checkbox-group>
+</view>
+

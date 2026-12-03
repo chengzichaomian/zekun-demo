@@ -1,0 +1,7 @@
+<import src="../../page/common/head.maml" />
+
+<view class="box">
+    <text>我是relationItem</text>
+    <slot></slot>
+</view>
+

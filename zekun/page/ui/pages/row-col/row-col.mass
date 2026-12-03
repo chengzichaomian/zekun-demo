@@ -1,0 +1,13 @@
+page {
+  .dark {
+    margin-top: 8px;
+    display: block;
+    background-color: red;
+  }
+
+  .light {
+    margin-top: 8px;
+    display: block;
+    background-color: blue;
+  }
+}

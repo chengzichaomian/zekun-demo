@@ -1,0 +1,42 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'keyboardHeightChange'}}" />
+
+    <view class="page-body">
+        <view class="page-section">
+            <view class="weui-cells__title">聚焦下面输入框弹出键盘，监听键盘高度</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input" placeholder="键盘弹出后，监听键盘高度" />
+                </view>
+            </view>
+        </view>
+        <view class="text-area">
+            <view class="message" style="white-space: pre-line;">{{detail}}</view>
+        </view>
+        <view class="text-area">
+            <view class="message" style="white-space: pre-line;">{{detail1}}</view>
+        </view>
+        <view class="text-area">
+            <view class="message" style="white-space: pre-line;">{{detail2}}</view>
+        </view>
+        <view class="text-area">
+            <view class="message" style="white-space: pre-line;">{{detail3}}</view>
+        </view>
+        <view class="text-area">
+            <view class="message" style="white-space: pre-line;">{{detail4}}</view>
+        </view>
+        <button bindtap="regist">注册监听</button>
+        <button bindtap="unregist">注销监听</button>
+    </view>
+
+    <!-- 固定定位按钮 -->
+    <view class="fixed-button-container">
+        <button bindtap="unregistAll" style="bottom: {{buttonBottomMargin}}px; position: fixed; width: 100%;">布局按钮</button>
+    </view>
+
+    <template is="foot" />
+</view>
+

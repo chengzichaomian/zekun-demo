@@ -1,0 +1,16 @@
+<import src="../../page/common/head.maml" />
+
+<view class="box">
+    <template is="head" data="{{title: '我是自定义组件A，我的演示是淡橙色'}}" />
+    <button bindtap="addCount">
+        点击我每次加2
+    </button>
+    <button>
+        {{count}}
+    </button>
+    <view style="background: #7fffd4" ma:for="{{detail.list}}" ma:for-item="item" ma:key="name">
+        <detailItem item="{{item}}">
+        </detailItem>
+    </view>
+</view>
+

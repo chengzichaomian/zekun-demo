@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "divider",
+  "usingComponents": {
+    "maui-divider": "../../components/divider/index"
+  }
+}

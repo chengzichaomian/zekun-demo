@@ -1,0 +1,32 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'DownloadTask'}}" />
+    <view>额外监听:监听1：{{extraProgress}}监听2：{{extraProgressSec}}监听3：{{extraProgressThird}}</view>
+    <view class="page-body">
+        <view class="page-section task-area" ma:for="{{items}}" ma:key="{{item.value}}">
+            <view class="weui-cells__title">{{ item.name }}</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input" model:value="{{item.url}}" data-urlvalue="{{item.value}}" bindinput="changeUrl" />
+                </view>
+            </view>
+            <view class="btn-list">
+                <button data-urlvalue="{{item.value}}" bindtap="startDownload" type="primary" size="mini" disabled="{{item.status === 1}}">开始下载</button>
+                <button class="next-btn" data-urlvalue="{{item.value}}" bindtap="abortDownload" type="warn" size="mini" disabled="{{item.status === 0}}">中止下载</button>
+                <button class="next-btn" data-urlvalue="{{item.value}}" bindtap="addProgressListener" type="primary" size="mini" disabled="{{item.status === 0 || item.listening === 1}}">监听进度</button>
+                <button class="next-btn" data-urlvalue="{{item.value}}" bindtap="removeProgressListener" type="warn" size="mini" disabled="{{item.status === 0 || item.listening === 0}}">取消监听</button>
+                <button class="next-btn" data-urlvalue="{{item.value}}" bindtap="addExtraProgressListener" type="primary" size="mini" disabled="{{item.status === 0 }}">额外监听进度</button>
+            </view>
+            <text class="progress-text">
+                {{ item.progressInfo.totalBytesWritten || 0 }}MB / {{ item.progressInfo.totalBytesExpectedToWrite || 0 }}MB
+            </text>
+            <progress class="progress-view" percent="{{item.progressInfo.progress}}" show-info strokeWidth="5" border-radius="5" />
+            <text class="result-area" ma:if="{{!!item.result}}" user-select="true">{{item.result}}</text>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

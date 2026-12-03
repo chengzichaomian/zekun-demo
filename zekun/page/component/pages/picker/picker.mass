@@ -1,0 +1,9 @@
+@import '../../../common/lib/weui.mass';
+
+.picker {
+  padding: 19rpx 26rpx;
+  background-color: #ffffff;
+}
+.weui-label {
+  width: 90px;
+}

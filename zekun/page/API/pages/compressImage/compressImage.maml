@@ -1,0 +1,31 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'compressImage'}}" />
+
+    <view class="page-body">
+        <form>
+            <view class="page-section">
+                <view>
+                    <image mode='widthFix' src="{{src}}" style='width: 300px;'></image>
+                    <button class="compress" bindtap="compressImage">压缩图片</button>
+                    <button class="compressFail" bindtap="compressImageFail">压缩图片:src为空</button>
+                </view>
+                <view ma:if="{{!!info}}" class='result'>
+                    <text class="info">{{info}}</text>
+                </view>
+                <view ma:if="{{!!filePath}}">
+                    <text class="filePath">{{filePath}}</text>
+                </view>
+                <view ma:if="{{!!complete}}">
+                    <text space="nbsp">{{complete}}</text>
+                </view>
+
+            </view>
+        </form>
+    </view>
+
+    <template is="foot" />
+</view>
+

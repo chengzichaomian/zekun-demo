@@ -1,0 +1,84 @@
+<import src="../../../common/head.maml"/>
+<import src="../../../common/foot.maml"/>
+
+<view class="container">
+	<template is="head" data="{{title: 'scroll-view'}}" />
+
+	<view class="page-body">
+		<view class="page-section">
+			<view class="page-section-title">
+				<text>Vertical Scroll\n纵向滚动</text>
+			</view>
+			<view class="page-section-spacing">
+				<scroll-view scroll-y="true" class="scroll-view" style="height:{{scrollItemHeight}}px"
+				enhanced="true" 
+				show-scrollbar="true" 
+				upper-threshold="100"
+				lower-threshold="100"
+				bindscrolltoupper="upper" 
+				bindscrolltolower="lower" 
+				bindscroll="scroll" 
+				scrollWithAnimation="true" 
+				binddragend='binddragend'
+				binddragging='binddragging'
+				binddragstart='binddragstart'
+				scroll-top="{{scrollTop}}"
+				scroll-into-view="{{toView}}">
+					<block ma:for="{{order}}" ma:for-item="item" ma:for-index="index" ma:key="{{item}}">
+						<view id="v-{{item.index}}" class="scroll-view-item {{item.class}}"
+						style="height:{{scrollItemHeight}}px"></view>
+					</block>
+				</scroll-view>
+			</view>
+			<view class="button-area">
+				<block ma:for="{{order}}" ma:for-item="item" ma:for-index="index" ma:key="{{item}}">
+					<button type="primary" size="mini" bindtap="moveTo" data-index='{{item.index}}'>滚动至{{item.name}}</button>
+				</block>
+				<button id="setVposBtn" type="primary" size="mini" data-scroll-top="100" bindtap="scrollToTop">100px</button>
+			</view>
+			<view class="button-area">
+				<button id="preScrollToUpperBtn" type="primary" size="mini" data-scroll-top="101" bindtap="scrollToTop">upperThreshold + 1px</button>
+				<button id="postScrollToUpperBtn" type="primary" size="mini" data-scroll-top="99" bindtap="scrollToTop">upperThreshold - 1px</button>
+				<button id="preScrollToLowerBtn" type="primary" size="mini" data-scroll-top="101" data-reverse=true bindtap="scrollToTop">lowerThreshold + 1px</button>
+				<button id="postScrollToLowerBtn" type="primary" size="mini" data-scroll-top="99" data-reverse=true bindtap="scrollToTop">lowerThreshold - 1px</button>
+			</view>
+		</view>
+
+		<view id="bindscrolltoupperCount">bindscrolltoupper count (V&H): {{ bindscrolltoupperCount }}</view>
+		<view id="bindscrolltolowerCount">bindscrolltolower count (V&H): {{ bindscrolltolowerCount }}</view>
+		<view id="bindscrollCount">bindscroll count (V&H): {{ bindscrollCount }}</view>
+		<view id="binddragstartCount">binddragstart count (H): {{ binddragstartCount }}</view>
+		<view id="binddraggingCount">binddragging count (H): {{ binddraggingCount }}</view>
+		<view id="binddragendCount">binddragend count (H): {{ binddragendCount }}</view>
+
+		<view class="page-section">
+			<view class="page-section-title">
+				<text>Horizontal Scroll\n横向滚动</text>
+			</view>
+			<view class="page-section-spacing">
+				<scroll-view class="scroll-view_H" 
+				scroll-x="true" 
+				enhanced="true" 
+				show-scrollbar="true" 
+				bindscrolltoupper="upper" 
+				bindscrolltolower="lower" 
+				bindscroll="scroll" 
+				style="width: 100%"  
+				scroll-left="{{scrollLeft}}"
+				scrollWithAnimation="true">
+					<block ma:for="{{order}}" ma:for-item="item" ma:for-index="index" ma:key="{{item}}">
+							<view id="h-{{item.index}}" class="scroll-view-item_H {{item.class}}"></view>
+					</block>
+				</scroll-view>
+			</view>
+					<view class="page-section-title setPosition">
+						<text>设置滚动条位置\n</text>
+					</view>
+				<view class="button-area">	
+					<button id="setHposBtn1" type="primary" size="mini" bindtap="scrollToLeft">最左边</button>
+					<button id="setHposBtn2" type="primary" size="mini" bindtap="scrollToLeft2">100px</button>
+			</view>
+		</view>
+	</view>
+	<template is="foot" />
+</view>

@@ -1,0 +1,19 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+	<template is="head" data="{{title: 'toast'}}" />
+
+	<view class="page-body">
+		<view class="btn-area">
+			<button class="loadingToast" bindtap="popLoading" type='primary'>显示loading提示框</button>
+      <view class="weui-cells">
+        <view class="weui-cell">
+          <view class="weui-cell__bd">{{result}}</view>
+        </view>
+      </view>
+		</view>
+	</view>
+
+	<template is="foot" />
+</view>

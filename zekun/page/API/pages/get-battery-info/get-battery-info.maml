@@ -1,0 +1,33 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+  <template is="head" data="{{title: 'getBatteryInfo'}}"/>
+
+  <view class="page-body">
+  	<view class="page-section">
+    <view class="ma-cells ma-cells_after-title">
+        <view class="ma-cell ma-cell_input">
+          <view class="ma-cell__hd">
+            <view class="ma-label">当前电量</view>
+          </view>
+          <view class="ma-cell__bd">
+            <input class="ma-input battery" type="text" disabled="{{true}}" placeholder="未获取" value="{{level}}"></input>
+          </view>
+        </view>
+        <view class="ma-cell ma-cell_input">
+          <view class="ma-cell__hd">
+            <view class="ma-label">电池模式</view>
+          </view>
+          <view class="ma-cell__bd">
+            <input class="ma-input" type="text" disabled="{{true}}" placeholder="未获取" value="{{isCharging}}"></input>
+          </view>
+        </view>
+      </view>
+      <button class="getBatteryInfo" type="primary" bind:tap="getBatteryInfo" >
+        获取电量信息
+      </button>
+    </view>
+  </view>
+  <template is="foot" />
+</view>

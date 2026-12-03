@@ -1,0 +1,32 @@
+<view class="maui-empty-page">
+    <view class="maui-choose-value">
+        <view bindtap="chooseValue" data-value="default">
+            default
+            <view class="underLine" ma:if="{{currentValue == 'default'}}"></view>
+        </view>
+        <view bindtap="chooseValue" data-value="error">
+            error
+            <view class="underLine" ma:if="{{currentValue == 'error'}}"></view>
+        </view>
+        <view bindtap="chooseValue" data-value="search">
+            search
+            <view class="underLine" ma:if="{{currentValue == 'search'}}"></view>
+        </view>
+        <view bindtap="chooseValue" data-value="network">
+            network
+            <view class="underLine" ma:if="{{currentValue == 'network'}}"></view>
+        </view>
+        <view bindtap="chooseValue" data-value="slot">
+            slot
+            <view class="maui-underLine" ma:if="{{currentValue == 'slot'}}"></view>
+        </view>
+    </view>
+    <view>
+        <maui-empty image="default" description="测试default11111111111111111111111111111\r\n111111111111111111111111111111111111111111111111111111111111" ma:if="{{currentValue == 'default'}}"></maui-empty>
+        <maui-empty image="error" description="测试error" ma:if="{{currentValue == 'error'}}"></maui-empty>
+        <maui-empty image="search" description="测试search" ma:if="{{currentValue == 'search'}}"></maui-empty>
+        <maui-empty image="network" description="测试network" ma:if="{{currentValue == 'network'}}"></maui-empty>
+        <maui-empty image="default" description="测试slot" ma:if="{{currentValue == 'slot'}}"><button>slot</button></maui-empty>
+    </view>
+</view>
+

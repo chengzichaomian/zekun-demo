@@ -1,0 +1,28 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'createSelectorQuery'}}" />
+    <customComponent ma:if="{{isCustom}}"></customComponent>
+    <view class="testIn" id="the-id"><button bindtap="testIn">测试in和scrollOffset</button></view>
+    <view class="selectAll" id="the-id"><button bindtap="selectAll">测试selectAll</button></view>
+    <view class="paraExe" id><button bindtap="paraExe">并行执行</button></view>
+    <form class="page-body" bindsubmit="getFields">
+        <view>
+            <button type="primary" id="the-id" formType="submit">点击获取Button信息</button>
+            <button type="primary" id="the-id2" formType="submit">点击获取Button信息2</button>
+        </view>
+        <view class="page-body">
+            <view class="page-section">
+                <view class="metric">
+                    <view ma:for="{{ info }}" ma:key="{{item.key}}">
+                        <text class="b">{{ item.key }}</text>
+                        <text class="span">{{ item.val }}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </form>
+    <template is="foot" />
+</view>
+

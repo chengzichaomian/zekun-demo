@@ -1,0 +1,30 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'getImageInfo'}}" />
+
+    <view class="page-body">
+        <form>
+            <view class="page-section">
+                <view>
+                    <image mode='widthFix' src="{{src}}" style='width: 300px;'></image>
+                    <image mode='widthFix' src="{{netSrc}}" style='width: 300px;'></image>
+                    <button class="getImageInfo" bindtap="getImageInfo">getImageInfo</button>
+                    <button class="getImageInfoNet" bindtap="getImageInfo2">获取网络图片信息</button>
+                    <button class="ImageInfoFail" bindtap="getImageInfoFail">获取图片信息:src为空</button>
+                </view>
+                <view ma:if="{{!!info}}" class='result'>
+                    <text class="info">{{info}}</text>
+                </view>
+                <view ma:if="{{!!complete}}" class='result'>
+                    <text space="nbsp">{{complete}}</text>
+                </view>
+
+            </view>
+        </form>
+    </view>
+
+    <template is="foot" />
+</view>
+

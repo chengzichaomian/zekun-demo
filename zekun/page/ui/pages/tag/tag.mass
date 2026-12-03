@@ -1,0 +1,13 @@
+.tag-position {
+  margin-top: 15px;
+}
+.tag-right {
+  float: right;
+}
+.tag-block {
+  margin: 12px 12px 0;
+  overflow: hidden;
+  border-radius: 8px;
+  display: block;
+  background-color: #fff;
+}

@@ -1,0 +1,74 @@
+@import '../../../common/lib/weui.mass';
+
+.container {
+    justify-content: flex-start;
+}
+
+.page-body {
+    flex-grow: 0;
+}
+
+.page-section-following {
+    margin-bottom: 0rpx;
+}
+
+.info-text {
+    padding: 32rpx;
+}
+
+.btn-area {
+    margin-top: 0rpx;
+    margin-bottom: 0rpx;
+}
+
+.weui-cell__hd {
+    margin-right: 16px;
+}
+
+.text-box {
+    padding: 32rpx 40rpx;
+    display: flex;
+    min-height: 80rpx;
+    background-color: #FFFFFF;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: left;
+    font-size: 30rpx;
+    color: #353535;
+    line-height: 2em;
+}
+
+view .page-section-title {
+    margin-top: 16px;
+}
+
+.page-section-ctn {
+    font-size: 0px;
+    text-align: center;
+    background-color: #F1F1F1;
+}
+
+.page-section-ctn ma-image {
+    background-color: black;
+}
+.panel {
+    background-color: #f6f8fa;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #56a7d6;
+  }
+  .panel-heading {
+    background-color: #b5b8b5;
+    padding: 10px;
+    cursor: pointer;
+  }
+  .panel-body {
+    display: none;
+    padding: 20px;
+  }
+  .panel-heading.active {
+    background-color: #79c496;
+  }
+  .panel-heading.active + .panel-body {
+    display: block;
+  }

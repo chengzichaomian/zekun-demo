@@ -1,0 +1,29 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view>
+    <template is="head" data="{{title: '基础用法'}}" />
+    <maui-slider value=50 bind:drag="testDrag"></maui-slider>
+
+    <template is="head" data="{{title: '指定选择范围'}}" />
+    <maui-slider value=0 min="-50" max="50" bind:drag="testDrag"></maui-slider>
+
+    <template is="head" data="{{title: '禁用'}}" />
+    <maui-slider value=50 disabled bind:drag="testDrag"></maui-slider>
+
+    <template is="head" data="{{title: '指定步长'}}" />
+    <maui-slider value=50 step=10 bind:drag="testDrag"></maui-slider>
+
+    <template is="head" data="{{title: '自定义进度条颜色'}}" />
+    <maui-slider value=50 activeColor="red" bind:drag="testDrag"></maui-slider>
+
+    <template is="head" data="{{title: '自定义按钮'}}" />
+    <maui-slider value=50 useButtonSlot bind:drag="testDrag">
+        <button>wuhu</button>
+    </maui-slider>
+
+    <template is="head" data="{{title: '拖动监听'}}" />
+    <maui-slider value=50 bind:dragStart="testDragStart" bind:dragEnd="testDragEnd"></maui-slider>
+
+</view>
+

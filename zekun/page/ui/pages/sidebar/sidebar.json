@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "",
+  "usingComponents": {
+    "maui-sidebar-item": "../../components/sidebar-item/index",
+    "maui-sidebar": "../../components/sidebar/index",
+    "maui-empty": "../../components/empty/index"
+  }
+}

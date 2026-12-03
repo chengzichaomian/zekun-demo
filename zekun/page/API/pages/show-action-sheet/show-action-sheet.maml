@@ -1,0 +1,14 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+<view class="container">
+	<template is="head" data="{{title: 'action-sheet'}}" />
+
+	<view class="page-body">
+		<view class="btn-area">
+			<button class="showActionSheet" bindtap="actionSheetTap" type='primary'>弹出 action sheet</button>
+			<button class="showActionSheetFail" bindtap="showActionSheetFail" type='primary'>itemList大于6</button>
+		</view>
+	</view>
+
+	<template is="foot" />
+</view>

@@ -1,0 +1,65 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'choose/previewVideo'}}" />
+
+    <view class="page-body">
+        <form>
+            <view class="page-section">
+
+                <view class="weui-cells weui-cells_after-title">
+                    <view class="weui-cell weui-cell_input">
+                        <view class="weui-cell__hd">
+                            <view class="weui-label">视频来源</view>
+                        </view>
+                        <view class="weui-cell__bd">
+                            <picker range="{{sourceType}}" bindchange="sourceTypeChange" value="{{sourceTypeIndex}}" mode="selector">
+                                <view class="weui-input">{{sourceType[sourceTypeIndex]}}</view>
+                            </picker>
+                        </view>
+                    </view>
+
+                    <view class="weui-cell weui-cell_input">
+                        <view class="weui-cell__hd">
+                            <view class="weui-label">摄像头</view>
+                        </view>
+                        <view class="weui-cell__bd">
+                            <picker range="{{camera}}" bindchange="cameraChange" value="{{cameraIndex}}" mode="selector">
+                                <view class="weui-input">{{camera[cameraIndex]}}</view>
+                            </picker>
+                        </view>
+                    </view>
+                </view>
+
+                <view class="weui-cells">
+                    <view class="weui-cell">
+                        <view class="weui-cell__bd">
+                            <view class="weui-uploader">
+                                <view class="weui-uploader__hd">
+                                    <view class="weui-uploader__title">点击可添加视频</view>
+                                </view>
+                                <view class="weui-uploader__bd">
+                                    <view class="weui-uploader__input-box">
+                                        <view ma:if="{{tempUrl === ''}}" class="weui-uploader__input" bindtap="chooseVideo"></view>
+                                        <video ma:else src="{{tempUrl}}"></video>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view ma:if="{{!!info}}" class='result'>
+                    <text class="info">{{info}}</text>
+                </view>
+                <view ma:if="{{!!complete}}" class='result'>
+                    <text space="nbsp">{{complete}}</text>
+                </view>
+
+            </view>
+        </form>
+    </view>
+
+    <template is="foot" />
+</view>
+

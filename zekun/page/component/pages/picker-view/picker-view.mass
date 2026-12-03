@@ -1,0 +1,22 @@
+.content{
+  padding: 20px;
+}
+.intro {
+  margin: 30px;
+  text-align: center;
+}
+
+.indicatorClass {
+  background-color: #00ff2b;
+  opacity: 0.1;
+}
+
+.maskClass {
+  background-size: 100% 275px;
+  opacity: 0.3;
+}
+
+.pickerView{
+  width: 100%; 
+  height: 600px;
+}

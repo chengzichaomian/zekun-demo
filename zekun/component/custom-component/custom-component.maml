@@ -1,0 +1,5 @@
+<view id="the-id" style="text-align:center;">
+    <view class="the-class"><button bindtap="getMultiSelector">测试多选择器</button></view>
+</view>
+<view id="the-id1"><button bindtap="getSelector">限定component</button></view>
+

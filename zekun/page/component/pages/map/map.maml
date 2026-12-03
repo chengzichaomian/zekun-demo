@@ -1,0 +1,41 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'map'}}" />
+
+    <view class="page-body container">
+        <map id="myMap" show-location="{{mapProps.showLocation}}" scale="{{mapProps.scale}}" markers="{{mapProps.markers}}" polyline="{{mapProps.polyline}}" longitude="{{mapProps.longitude}}" latitude="{{mapProps.latitude}}" include-points="{{mapProps.includePoints}}" circles="{{mapProps.circles}}" bindmarkertap="markerTap" bindtap="mapTap"></map>
+    </view>
+
+    <!-- 数据 -->
+    <scroll-view scroll-y="true" class="scroll-view" style="height: {{scrollViewHeight}}px; border-top: 3px solid #fff" enhanced="true" show-scrollbar="true">
+        <view class="weui-cells weui-cells_after-title page-section-following">
+            <!-- 自定义上报的性能指标 -->
+            <block ma:for="{{mapPropsInputs}}" ma:key="{{item.prop}}">
+                <view class="weui-cell weui-cell_input">
+                    <view class="weui-cell__hd">
+                        <view class="weui-label">{{item.label}}</view>
+                    </view>
+                    <view class="weui-cell__bd">
+                        <input id="{{item.prop}}" bindinput="_bindCommonInput" class="weui-input" type="{{item.type || 'text'}}" placeholder="{{item.placeholder || '请输入'}}" name="{{item.prop}}" model:value="{{mapProps[item.prop]}}" data-target-obj="mapProps" data-target-prop="{{item.prop}}" data-input-config="{{item}}"></input>
+                    </view>
+                </view>
+            </block>
+        </view>
+        <view class="page-section">
+            <view class="page-section-title">事件</view>
+            <block ma:for="{{markerInputs}}" ma:key="{{item.prop}}">
+                <maui-field id="{{item.prop}}" label="{{item.label}}" bindinput="bindPropUpdate" type="{{item.type || 'text'}}" placeholder="{{item.placeholder || '请输入'}}" name="{{item.prop}}" value="{{marker[item.prop]}}" data-targetObj="marker" data-targetProp="{{item.prop}}" data-inputConfig="{{item}}"></maui-field>
+            </block>
+            <view class="btn-area" style="margin-top: 0px;">
+                <button type='primary' bindtap="addMarkers">新增 Marker</button>
+                <button type='primary' bindtap="removeMarkers">删除 Marker</button>
+                <button type='primary' bindtap="moveToLocation">移动到位置</button>
+            </view>
+        </view>
+    </scroll-view>
+
+    <template is="foot" />
+</view>
+

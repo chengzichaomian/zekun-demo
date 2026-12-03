@@ -1,0 +1,57 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'reportLog&submitReport'}}" />
+
+    <view class="page-body">
+        <view class="page-section page-section-gap">
+            <view class="page-section-title">日志级别</view>
+            <radio-group bindchange="radioChange" data-target-prop="logLevel">
+                <label class="radio" ma:for="{{logLevels}}" ma:key="{{item.value}}">
+                    <radio class="radio-{{item.value}}" value="{{item.value}}" checked="{{item.checked}}" />{{item.name}}
+                </label>
+            </radio-group>
+        </view>
+        <view class="page-section page-section-gap">
+            <view class="page-section-title">日志数据类型</view>
+            <radio-group bindchange="radioChange" data-target-prop="logType">
+                <label class="radio" ma:for="{{logDataTypes}}" ma:key="{{item.value}}">
+                    <radio class="radio-{{item.value}}" value="{{item.value}}" checked="{{item.checked}}" color="pink" />{{item.name}}
+                </label>
+            </radio-group>
+        </view>
+        <view class="weui-cells weui-cells_after-title page-section-following">
+            <!-- 自定义日志上报 -->
+            <view ma:if="{{ logType === 'object' }}">
+                <block ma:for="{{logObjInputs}}" ma:key="{{item.prop}}">
+                    <view class="weui-cell weui-cell_input">
+                        <view class="weui-cell__hd">
+                            <view class="weui-label">{{item.label}}</view>
+                        </view>
+                        <view class="weui-cell__bd">
+                            <input id="{{item.prop}}" bindinput="bindInput" class="weui-input" type="{{item.type || 'text'}}" placeholder="{{item.placeholder || '请输入'}}" name="{{item.prop}}" model:value="{{logObj[item.prop]}}" data-target-obj="logObj" data-target-prop="{{item.prop}}"></input>
+                        </view>
+                    </view>
+                </block>
+            </view>
+            <view ma:else class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">日志字符串</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <input id="logStr" class="weui-input" type="text" placeholder="请输入" name="logStr" model:value="{{logStr}}"></input>
+                </view>
+            </view>
+        </view>
+        <view class="btn-area">
+            <button class="show-data" bindtap="showData" type='info'>查看日志数据</button>
+            <button class="report-log" bindtap="reportLog" type='primary'>打印日志</button>
+            <button class="report-invalid-log" bindtap="reportInvalidLog" type='warn'>打印非法日志</button>
+            <button class="submit-report" bindtap="submitReport" type='primary'>上报日志</button>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

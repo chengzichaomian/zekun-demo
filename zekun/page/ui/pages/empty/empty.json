@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "empty组件",
+  "usingComponents": {
+    "maui-empty": "../../components/empty/index"
+  }
+}

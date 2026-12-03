@@ -1,0 +1,20 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view>
+    <template is="head" data="{{title: '基础用法'}}" />
+    <maui-stepper value="{{ 1 }}"></maui-stepper>
+    <template is="head" data="{{title: '步长设置为2'}}" />
+    <maui-stepper value="{{ 1 }}" step="2"></maui-stepper>
+    <template is="head" data="{{title: '限制输入范围为5~8'}}" />
+    <maui-stepper value="{{ 5 }}" step="1" min="5" max="8"></maui-stepper>
+    <template is="head" data="{{title: '限制输入整数'}}" />
+    <maui-stepper value="{{ 1 }}" integer></maui-stepper>
+    <template is="head" data="{{title: '禁用步进器'}}" />
+    <maui-stepper value="{{ 1 }}" disabled></maui-stepper>
+    <template is="head" data="{{title: '设置风格为round'}}" />
+    <maui-stepper value="{{ 1 }}" theme="round" buttonSize="20px" max="2"></maui-stepper>
+    <template is="head" data="{{title: '异步变更'}}" />
+    <maui-stepper value="{{ stepVal1 }}" async-change bindchange="changeValue"></maui-stepper>
+</view>
+

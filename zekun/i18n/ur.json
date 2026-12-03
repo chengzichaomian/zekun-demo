@@ -1,0 +1,23 @@
+{
+    "confirm": "ٹھیک ہے",
+    "cancel": "منسوخ کریں",
+    "test": "پریفیکس میسیج",
+    "test2": "پریفیکس میسیج دو, {label}, {label2}",
+    "nested": "نستڈ میسیج: {test}",
+    "nested2": "نستڈ میسیج دو: {obj.nested.value}",
+    "toggle": "زبان کا تبادلہ کریں",
+    "navigate": "جاائیں",
+    "window.title": "بین الاقوامی",
+    "log":"لاگ",
+    "cancelEvent":"زبان تبدیل کرنے کے ساتھ ساتھ لسٹنر کو منسوخ کریں",
+    "selectTest": "{gender, select, male {مذکر} female {مخلوق} other {دوسرا}}",
+    "selectTestNest": "{mood, select, good {{how} طقیق!} sad {{how} طقیق.} other {دوسرا!}}",
+    "component":"کمپوننٹ",
+    "ui":"کمپوننٹ کا وسعت",
+    "api":"انٹر فیس",
+    "framework":"فریم ورک",
+    "changeLanguage":"زبان بدلیں",
+    "showModal":"مدل کو ظاہر کریں",
+    "index.test": "اختیاری",
+    "navigate2": "نیوگٹ 2"
+}

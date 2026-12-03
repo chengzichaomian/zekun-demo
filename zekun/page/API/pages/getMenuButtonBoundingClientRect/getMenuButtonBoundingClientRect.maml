@@ -1,0 +1,67 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+<view class="container">
+    <template is="head" data="{{title: 'getMenuButtonPosInfo'}}" />
+
+    <view class="page-body">
+        <view class="page-section">
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <view class="weui-cell__hd">
+                        <view class="weui-label">宽度</view>
+                    </view>
+                    <view class="weui-cell__bd">
+                        <input class="weui-input width" type="text" disabled="{{true}}" placeholder="未获取" value="{{menuButtonPosInfo.width}}"></input>
+                    </view>
+                </view>
+                <view class="weui-cell weui-cell_input">
+                    <view class="weui-cell__hd">
+                        <view class="weui-label">高度</view>
+                    </view>
+                    <view class="weui-cell__bd">
+                        <input class="weui-input height" type="text" disabled="{{true}}" placeholder="未获取" value="{{menuButtonPosInfo.height}}"></input>
+                    </view>
+                </view>
+                <view class="weui-cell weui-cell_input">
+                    <view class="weui-cell__hd">
+                        <view class="weui-label Upper-boundary-coordinate">上边界坐标</view>
+                    </view>
+                    <view class="weui-cell__bd">
+                        <input class="weui-input" type="text" disabled="{{true}}" placeholder="未获取" value="{{menuButtonPosInfo.top}}"></input>
+                    </view>
+                </view>
+                <view class="weui-cell weui-cell_input">
+                    <view class="weui-cell__hd">
+                        <view class="weui-label">右边界坐标</view>
+                    </view>
+                    <view class="weui-cell__bd">
+                        <input class="weui-input Right-boundary-coordinate" type="text" disabled="{{true}}" placeholder="未获取" value="{{menuButtonPosInfo.right}}"></input>
+                    </view>
+                </view>
+                <view class="weui-cell weui-cell_input">
+                    <view class="weui-cell__hd">
+                        <view class="weui-label">下边界坐标</view>
+                    </view>
+                    <view class="weui-cell__bd">
+                        <input class="weui-input Lower-boundary-coordinate" type="text" disabled="{{true}}" placeholder="未获取" value="{{menuButtonPosInfo.bottom}}"></input>
+                    </view>
+                </view>
+
+                <view class="weui-cell weui-cell_input">
+                    <view class="weui-cell__hd">
+                        <view class="weui-label">左边界坐标</view>
+                    </view>
+                    <view class="weui-cell__bd">
+                        <input class="weui-input Left-boundary-coordinate" type="text" disabled="{{true}}" placeholder="未获取" value="{{menuButtonPosInfo.left}}"></input>
+                    </view>
+                </view>
+            </view>
+            <view class="btn-area">
+                <button class="getMenuButtonPosInfo" type="primary" bindtap="getMenuButtonPosInfo">获取菜单按钮的布局位置信息</button>
+            </view>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

@@ -1,0 +1,29 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="page-body">
+
+    <template is="head" data="{{title: '加载类型'}}" />
+    <maui-loading />
+    <maui-loading type="spinner" />
+
+    <template is="head" data="{{title: '自定义大小'}}" />
+    <maui-loading size=16px />
+    <maui-loading size=16px type="spinner" />
+
+
+    <template is="head" data="{{title: '自定义颜色'}}" />
+    <maui-loading color="#1989fa" />
+    <maui-loading type="spinner" color="#1989fa" />
+
+
+    <template is="head" data="{{title: '文案插槽'}}" />
+    <maui-loading size="24px">加载中...</maui-loading>
+
+
+    <template is="head" data="{{title: '垂直排列'}}" />
+    <maui-loading size="24px" vertical>加载中...</maui-loading>
+
+
+</view>
+

@@ -1,0 +1,59 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'slider'}}" />
+    <view id="date">slider变化{{e.detail.value}}</view>
+    <view class="container" id="changeslide">
+        <text>触发change事件:{{isChange}}</text>
+    </view>
+    <view class="container" id="changeslideing">
+        <text>触发changeing事件:{{isChanging}}</text>
+    </view>
+
+    <view class="page-body">
+        <view class="page-section page-section-gap">
+            <view class="page-section-title">设置step</view>
+            <view class="body-view">
+                <slider id="slider1" bindchange="slider1change" bindchanging="slider1changing" block-color="pink" block-size="12" background-color="yellow" active-color="green" show-value />
+            </view>
+            <view ma:if="{{isChange}}" class='change-slider1 test-span'>change slider1</view>
+            <view ma:if="{{isChanging}}" class='changing-slider1 test-span'>changing slider1</view>
+        </view>
+
+        <view class="page-section page-section-gap">
+            <view class="page-section-title">显示当前value</view>
+            <view class="body-view">
+                <slider id="slider2" value="50" bindchange="slider2change" bindchanging="slider2changing" show-value step="5" />
+            </view>
+        </view>
+
+        <view class="page-section page-section-gap">
+            <view class="page-section-title">设置最小/最大值</view>
+            <view class="body-view">
+                <slider id="slider3" value="100" bindchange="slider3change" step="5" min="50" max="200" />
+            </view>
+        </view>
+        <view class="page-section page-section-gap">
+            <view class="page-section-title">自动化测试min等属性</view>
+            <view class="body-view">
+                <slider id="slider4" value="100" bindchange="slider4change" step="3" show-value="abc" min="abc" block-size="11" />
+            </view>
+        </view>
+        <view class="page-section page-section-gap">
+            <view class="page-section-title">自动化测试max属性点击不动其他属性不要用这个</view>
+            <view class="body-view">
+                <slider id="slider5" value="100" bindchange="slider5change" step="5" show-value max="abc" block-size="29" />
+            </view>
+        </view>
+        <view class="page-section page-section-gap">
+            <view class="page-section-title">自动化测试禁用属性1</view>
+            <view class="body-view">
+                <slider id="slider6" value="100" bindchange="slider6change" step="5" show-value disabled />
+            </view>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

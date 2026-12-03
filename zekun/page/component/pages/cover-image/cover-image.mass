@@ -1,0 +1,6 @@
+.cover-image{
+  margin-top: 20px;
+  height:100px;
+  width:100px;
+  opacity:0.8;
+}

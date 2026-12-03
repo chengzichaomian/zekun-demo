@@ -1,0 +1,219 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container"><sjs module="utils">
+    module.exports.max = function(n1, n2) {
+        return Math.max(n1, n2)
+    }
+    module.exports.len = function(arr) {
+        arr = arr || []
+        return arr.length
+    }
+    module.exports.stringify = function(obj) {
+        return JSON.stringify(obj)
+    }
+</sjs>
+
+    <view class="page-body">
+        <view class="page-section-title">基本操作</view>
+
+        <view class="weui-cells weui-cells_after-title" style="padding: 8px 0px; box-sizing: border-box;">
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">过滤服务</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <radio-group bindchange="handleFormRadioChange" data-target-prop="filterDiscover">
+                        <label class="radio write-str-data">
+                            <radio value="false" checked="true" />否
+                        </label>
+                        <label class="radio write-binary-data">
+                            <radio value="true" />是
+                        </label>
+                    </radio-group>
+                </view>
+            </view>
+        </view>
+        <view class="weui-cells weui-cells_after-title" ma:if="{{filterDiscover === 'true'}}">
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">serviceId</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <picker name="writeTypePicker" headerText='标题' bindchange="bindFormPickerChangeBySource" bindcancel="_bindPickerCancel" value="{{index}}" range="{{bleServices}}" data-value-index="filterServiceIndex" data-source-range="{{bleServices}}" data-target-obj="discoverDevicesData" data-target-prop="services">
+                        <view class="weui-input">{{discoverDevicesData.services || (bleServices.length ? bleServices.length + " 条可选择" : "暂无数据， 请先获取")}}</view>
+                    </picker>
+                </view>
+            </view>
+        </view>
+        <view class="btn-area flex">
+            <button class="your-api-btn" bindtap="openBluetoothAdapter" type='primary'>打开</button>
+            <button class="your-api-btn" bindtap="closeBluetoothAdapter" type='warn'>关闭</button>
+            <button class="your-api-btn" bindtap="startBluetoothDevicesDiscovery" type='primary'>搜索设备</button>
+            <button class="your-api-btn" bindtap="stopBluetoothDevicesDiscovery" type='warn'>停止搜索</button>
+        </view>
+        <view class="page-section-title">监听</view>
+        <view class="btn-area flex">
+            <button class="your-api-btn grow" bindtap="onBluetoothDeviceFound" type='primary'>监听搜索</button>
+            <button class="your-api-btn grow ml-16" bindtap="offBluetoothDeviceFound" type='warn'>移除监听</button>
+        </view>
+    </view>
+
+
+    <view class="page-body">
+        <view class="page-section-title">蓝牙设备</view>
+        <view class="weui-cells weui-cells_after-title">
+
+            <view class="weui-cells">
+                <view class="devices_summary">上次搜索到新设备： {{lastBleDeviceFoundTime}}</view>
+                <view class="devices_summary">当前选择设备ID： <span style="font-weight: bold">{{bleConnectionData.deviceId}}</span></view>
+                <view class="devices_summary">已发现 {{bleDevices.length}} 个外围设备：</view>
+                <scroll-view class="device_list pad-8" scroll-y scroll-with-animation>
+                    <view ma:for="{{bleDevices}}" ma:key="index" data-device-id="{{item.deviceId}}" data-name="{{item.name || item.localName}}" bindtap="selectBleId" class="device_item" hover-class="device_item_hover" data-target-obj="bleConnectionData" data-target-prop="deviceId">
+                        <view style="display: grid; grid-template-columns: 1fr 1fr; grid-gap: 2px 12px;">
+                            <view style="font-size: 14px; ">Name: {{item.name}}</view>
+                            <view style="font-size: 14px; color: #197bfe; ">localName: {{item.localName}}</view>
+                            <view style="font-size: 10px; grid-column: 1 / 3">UUID: {{item.deviceId}}</view>
+                        </view>
+                        <view style="display: grid; grid-template-columns: 1fr 1fr; grid-gap: 2px 12px;">
+                            <view style="font-size: 8px">信号强度: {{item.RSSI}}dBm ({{utils.max(0, item.RSSI + 100)}}%)</view>
+                            <view style="font-size: 8px">Service数量: {{utils.len(item.advertisServiceUUIDs)}}</view>
+                            <view style="font-size: 8px">advertisData: {{utils.stringify(item.advertisData)}}</view>
+                            <view style="font-size: 8px">Service: {{item.advertisServiceUUIDs}}</view>
+                            <view style="font-size: 8px">connectable: {{item.connectable}}</view>
+                            <view style="font-size: 8px">serviceData: {{utils.stringify(item.serviceData)}}</view>
+                        </view>
+                    </view>
+                </scroll-view>
+            </view>
+            <block ma:for="{{bleConnectionDataInputs}}" ma:key="{{item.prop}}">
+                <view class="weui-cell weui-cell_input">
+                    <view class="weui-cell__hd">
+                        <view class="weui-label">{{item.label}}</view>
+                    </view>
+                    <view class="weui-cell__bd">
+                        <input id="{{item.prop}}" bindinput="bindFormInput" class="weui-input" type="{{item.type || 'text'}}" placeholder="{{item.placeholder || '请输入'}}" name="{{item.prop}}" model:value="{{bleConnectionData[item.prop]}}" data-target-obj="bleConnectionData" data-target-prop="{{item.prop}}" data-input-config="{{item}}"></input>
+                    </view>
+                </view>
+            </block>
+        </view>
+        <view class="btn-area flex">
+            <button class="your-api-btn" bindtap="createBLEConnection" type='primary'>连接该蓝牙设备</button>
+            <button class="your-api-btn grow ml-16" bindtap="closeBLEConnection" type='warn'>断开该蓝牙设备</button>
+        </view>
+        <view class="btn-area">
+            <button class="your-api-btn" bindtap="clearDeviceIds" type='warn'>清空设备</button>
+        </view>
+
+
+
+        <view class="page-section-title">蓝牙服务</view>
+        <view class="weui-cells weui-cells_after-title">
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">serviceId</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <picker name="deviceIdPicker" headerText='标题' bindchange="bindFormPickerChangeBySource" bindcancel="_bindPickerCancel" value="{{index}}" range="{{bleServices}}" data-source-range="{{bleServices}}" data-value-index="serviceIndex" data-target-obj="bleConnectionData" data-target-prop="serviceId">
+                        <view class="weui-input">{{bleServices[serviceIndex] || (bleServices.length ? bleServices.length + " 条可选择" : "暂无数据， 请先获取")}}</view>
+                    </picker>
+                </view>
+            </view>
+        </view>
+        <view class="btn-area flex">
+            <button class="your-api-btn" bindtap="clearServices" type='warn'>清空服务</button>
+            <button class="your-api-btn grow ml-16" bindtap="getBLEDeviceServices" type='primary'>获取该设备的蓝牙服务</button>
+        </view>
+        <view class="page-section-title">蓝牙特征</view>
+        <view class="weui-cells weui-cells_after-title">
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">characteristicId</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <picker name="deviceIdPicker" headerText='标题' bindchange="bindFormPickerChangeBySource" bindcancel="_bindPickerCancel" value="{{index}}" range="{{bleCharacteristics}}" data-source-range="{{bleCharacteristics}}" data-value-index="characteristicIndex" data-target-obj="bleConnectionData" data-target-prop="characteristicId">
+                        <view class="weui-input">{{bleCharacteristics[characteristicIndex] || (bleCharacteristics.length ? bleCharacteristics.length + " 条可选择" : "暂无数据， 请先获取")}}</view>
+                    </picker>
+                </view>
+            </view>
+        </view>
+        <view class="btn-area flex">
+            <button class="your-api-btn" bindtap="clearCharacteristics" type='warn'>清空特征</button>
+            <button class="your-api-btn grow ml-16" bindtap="getBLEDeviceCharacteristics" type='primary'>获取该服务的蓝牙特征</button>
+        </view>
+    </view>
+
+
+    <view class="page-section-title">蓝牙读写</view>
+
+    <view class="page-section page-section-following" style="padding: 0px 0px 16px 16px; box-sizing: border-box;">
+        <radio-group bindchange="sourceTyepRadioChange" data-target-prop="sourceType">
+            <label class="radio write-str-data">
+                <radio value="String" checked="true" />写入文本
+            </label>
+            <label class="radio write-binary-data">
+                <radio value="ArrayBuffer" />写入二进制数据
+            </label>
+        </radio-group>
+    </view>
+    <view class="weui-cells weui-cells_after-title">
+        <view class="weui-cell weui-cell_input" ma:if="{{sourceType === 'String'}}">
+            <view class="weui-cell__hd">
+                <view class="weui-label">文本</view>
+            </view>
+            <view class="weui-cell__bd">
+                <input class="weui-input" model:value="{{sourceString}}" />
+            </view>
+        </view>
+        <view class="weui-cell weui-cell_input" ma:if="{{sourceType === 'ArrayBuffer'}}">
+            <view class="weui-cell__hd">
+                <view class="weui-label">二进制文件</view>
+            </view>
+            <view class="weui-cell__bd">
+                <picker name="writeTypePicker" headerText='标题' bindchange="bindFormPickerChangeBySource" value="{{index}}" range="{{downloadUrls}}" data-value-index="downloadUrlIndex" data-source-range="{{downloadUrls}}" data-target-obj="writeBleCharsData" data-target-prop="downloadUrl">
+                    <view class="weui-input">{{downloadUrls[downloadUrlIndex] || (downloadUrls.length ? downloadUrls.length + " 条可选择" : "暂无数据， 请先获取")}}</view>
+                </picker>
+            </view>
+        </view>
+        <view class="weui-cell weui-cell_input">
+            <view class="weui-cell__hd">
+                <view class="weui-label">writeType</view>
+            </view>
+            <view class="weui-cell__bd">
+                <picker name="writeTypePicker" headerText='标题' bindchange="bindFormPickerChangeBySource" bindcancel="_bindPickerCancel" value="{{index}}" range="{{writeTypes}}" data-value-index="writeTypeIndex" data-source-range="{{writeTypes}}" data-target-obj="writeBleCharsData" data-target-prop="writeType">
+                    <view class="weui-input">{{writeTypes[writeTypeIndex] || (writeTypes.length ? writeTypes.length + " 条可选择" : "暂无数据， 请先获取")}}</view>
+                </picker>
+            </view>
+        </view>
+    </view>
+    <view class="btn-area">
+        <button class="your-api-btn" bindtap="writeBLECharacteristicValue" type='primary'>写入二进制数据到该蓝牙设备</button>
+    </view>
+    <view class="page-section-title">api执行结果</view>
+    <view class="page-body">
+        <view class="text-box weui-cells" scroll-y="true">
+            <text space="emsp" class="api-result">{{apiResult}}</text>
+        </view>
+    </view>
+
+    <view class="page-body">
+        <view class="page-section-title">其他操作</view>
+        <view class="btn-area flex">
+        </view>
+        <view class="btn-area">
+            <button class="your-api-btn" bindtap="logData" type='primary'>打印data</button>
+        </view>
+        <scroll-view class="device_list" scroll-y scroll-with-animation>
+            <view class="text-box" scroll-y="true">
+                <text space="emsp" class="api-result on-device-found">{{dataStr}}</text>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="connected_info" ma:if="{{connected}}">
+        <view>
+            <text>已连接到 {{connectedDeviceData.name}}: {{connectedDeviceData.deviceId}}</text>
+        </view>
+    </view>
+    <template is="foot" />
+</view>
+

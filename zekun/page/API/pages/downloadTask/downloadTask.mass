@@ -1,0 +1,30 @@
+@import '../../../common/lib/weui.mass';
+
+.task-area {
+    border: 3px solid #586c94;
+    width: auto;
+}
+
+.btn-list {
+    text-align: center;
+}
+
+.next-btn {
+    margin-left: 10rpx;
+}
+
+.progress-text {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    margin-left: 20rpx;
+}
+
+.progress-view {
+    margin-left: 10rpx;
+    width: 99%;
+}
+
+.result-area {
+    font-size: 12px;
+    line-break: anywhere;
+}

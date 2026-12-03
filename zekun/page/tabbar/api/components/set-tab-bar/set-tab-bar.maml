@@ -1,0 +1,29 @@
+<import src="../../../../common/head.maml" />
+<import src="../../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'tabBar'}}" />
+
+    <view class="page-body">
+        <view class="btn-area">
+            <button class="tabBarRedDot" bindtap="showTabBarRedDot">
+                {{ !hasShownTabBarRedDot ?  '显示红点' : '移除红点'}}
+            </button>
+            <button class="tabBarBadge" bindtap="setTabBarBadge">
+                {{ !hasSetTabBarBadge ?  '设置tab徽标' : '移除tab徽标'}}
+            </button>
+            <button class="customStyle" bindtap="customStyle">
+                {{ !hasCustomedStyle ? '自定义Tab样式' : '移除自定义样式'}}
+            </button>
+            <button class="customItem" bindtap="customItem">
+                {{ !hasCustomedItem ? '自定义Tab信息' : '移除自定义信息' }}
+            </button>
+            <button class="showOrHideTabBar" bindtap="hideTabBar">
+                {{ !hasHiddenTabBar ? '隐藏TabBar' : '显示TabBar' }}
+            </button>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

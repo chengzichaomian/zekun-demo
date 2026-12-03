@@ -1,0 +1,39 @@
+<view>
+    <import src="../../../common/head.maml" />
+    <import src="../../../common/foot.maml" />
+
+    <view style="height: 100px; width:50%; background-color: green; position: fixed; top: 0; z-index: 50"></view>
+    <maui-title-bar title="我固定在顶部" left-text="返回" right-text="按钮" left-arrow bindclickLeft="clickLeft" bindclickRight="clickRight" fixed z-index=99>
+    </maui-title-bar>
+
+    <view style="margin-top: 110px"></view>
+    <template is="head" data="{{title: '基础用法'}}" />
+    <maui-title-bar title="标题" left-text="返回" right-text="按钮" left-arrow bindclickLeft="clickLeft" bindclickRight="clickRight">
+    </maui-title-bar>
+
+    <template is="head" data="{{title: '使用插槽'}}" />
+    <maui-title-bar title="标题" left-text="返回" left-arrow bindclickLeft="clickLeft" bindclickRight="clickRight" useSlot>
+        <view>芜湖</view>
+    </maui-title-bar>
+
+    <template is="head" data="{{title: '取消安全距离'}}" />
+    <maui-title-bar title="标题" left-text="返回" right-text="按钮" left-arrow bindclickLeft="clickLeft" bindclickRight="clickRight" safeAreaInsetTop="{{ false }}">
+    </maui-title-bar>
+
+    <template is="head" data="{{title: '右侧样式'}}" />
+    <maui-title-bar right-style="color: red" title="标题" left-text="返回" right-text="按钮" left-arrow bindclickLeft="clickLeft" bindclickRight="clickRight">
+    </maui-title-bar>
+
+    <template is="head" data="{{title: '标题样式'}}" />
+    <maui-title-bar titleStyle="color: red" title="标题" left-text="返回" right-text="按钮" left-arrow bindclickLeft="clickLeft" bindclickRight="clickRight">
+    </maui-title-bar>
+
+    <template is="head" data="{{title: '超长文本隐藏'}}" />
+    <maui-title-bar title="标题11111111111111111111111111111111111" left-text="返回11111111111111111111111111111111111111" right-text="按钮1111111111111111111111111" left-arrow bindclickLeft="clickLeft" bindclickRight="clickRight">
+    </maui-title-bar>
+
+
+
+    <view style="height: 10000px"></view>
+</view>
+

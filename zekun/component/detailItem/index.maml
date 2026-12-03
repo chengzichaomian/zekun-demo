@@ -1,0 +1,13 @@
+<import src="../../page/common/head.maml" />
+
+<view class="child-box">
+    <template is="head" data="{{title: '我是自定义组件A的子组件，我的颜色是淡绿色'}}" />
+    {{item.name}}
+    <button bindtap="addCount">
+        点击我每次加3
+    </button>
+    <button>
+        {{count}}
+    </button>
+</view>
+

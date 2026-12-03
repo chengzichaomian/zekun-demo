@@ -1,0 +1,18 @@
+<import src="../../../common/head.maml"/>
+<import src="../../../common/foot.maml"/>
+
+<view class="container">
+	<template is="head" data="{{title: 'navigate'}}" />
+
+	<view class="page-body">
+			<text class="" selectable="false" space="false" decode="false">
+		页面1
+	</text>
+	<view class="btn-area">
+	<navigator open-type="navigateBack" hover-class="other-navigator-hover" delta='2'>
+			<button type="default">返回到主页</button>
+	</navigator>
+	</view>
+	</view>
+	<template is="foot" />
+</view>

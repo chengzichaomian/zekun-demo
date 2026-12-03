@@ -1,0 +1,14 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<!-- 用户自定义i18n模块名称 -->
+<sjs module="customi18nModule" src="./i18n.sjs" />
+
+<view class='container' style='text-align:center'>
+    <template is="head" data="{{title: i18n.t('log')}}" />
+    <view class="page-body">
+      Locale: {{ customi18nModule.getLocale()}}
+      <view>{{ customi18nModule.t('test') }}</view>
+    </view>
+    <template is="foot" />
+</view>

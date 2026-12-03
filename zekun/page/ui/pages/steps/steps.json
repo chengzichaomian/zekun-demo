@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "steps",
+  "usingComponents": {
+    "maui-steps": "../../components/steps/index"
+  }
+}

@@ -1,0 +1,5 @@
+<view>
+    <maui-steps steps="{{steps}}" bindclickstep="testStep" inactiveIcon="copy" active-icon="arrow" active="{{active}}" active-color="blue" inactive-color="red"></maui-steps>
+    <button bindtap="next">下一步</button>
+</view>
+

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Progress",
+  "usingComponents": {
+    "maui-progress": "../../components/progress/index"
+  }
+}

@@ -1,0 +1,15 @@
+
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+  <template is="head" data="{{title: 'onNetworkStatusChange', desc: '监听网络信号变化'}}"/>
+  <view class="page-body">
+    <button class="onNetworkStatusChange" type="primary" bindtap="onNetworkStatusChange">注册监听</button>
+    <button class="offNetworkStatusChange" type="primary" bindtap="offNetworkStatusChange">删除监听</button>
+  </view>
+  <view class="text-area">
+      <view class="message" style="white-space: pre-line;">{{detail}}</view>
+  </view>
+  <template is="foot" />
+</view>

@@ -1,0 +1,18 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'navigateTo'}}" />
+    <view class="page-body">
+        <view class="btn-area">
+            <text class="newPage">
+                新页面
+            </text>
+            <button class="navigateTo" bindtap="eventChannel" type='primary'>eventChannel</button>
+            <navigator open-type="navigateBack" hover-class="other-navigator-hover">
+                <button class="returnPage" type="default">返回</button>
+            </navigator>
+        </view>
+    </view>
+</view>
+

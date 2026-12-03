@@ -1,0 +1,15 @@
+.navigator-hover button{
+  background-color: #DEDEDE;
+}
+.other-navigator-hover button{
+  background-color: #DEDEDE;
+}
+.navigator{
+  padding: 10px
+}
+.custom-navigator-hover{
+  background-color: pink;  
+}
+.other-navigator-hover{
+  background-color: rgb(228, 206, 7);  
+}

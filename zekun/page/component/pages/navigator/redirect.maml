@@ -1,0 +1,17 @@
+<import src="../../../common/head.maml"/>
+<import src="../../../common/foot.maml"/>
+
+<view class="container">
+	<template is="head" data="{{title: 'redirect'}}" />
+			<view class="page-body">
+	<view>
+		页面2
+	</view>
+	<view class="btn-area">
+	<navigator open-type="navigateBack">
+			<button type="default">返回</button>
+	</navigator>
+	</view>
+	</view>
+		<template is="foot" />
+</view>

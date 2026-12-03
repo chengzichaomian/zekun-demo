@@ -1,0 +1,45 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'get/set/clearStorage'}}" />
+
+    <view class="page-body">
+        <view class="page-section">
+            <view class="ma-cells ma-cells_after-title">
+                <view class="ma-cell ma-cell_input">
+                    <view class="ma-cell__hd">
+                        <view class="ma-label">key</view>
+                    </view>
+                    <view class="ma-cell__bd">
+                        <input id="key" class="ma-input" type="text" placeholder="请输入key" name="key" value="{{key}}" bindinput="keyChange"></input>
+                    </view>
+                </view>
+                <view class="ma-cell ma-cell_input">
+                    <view class="ma-cell__hd">
+                        <view class="ma-label">value</view>
+                    </view>
+                    <view class="ma-cell__bd">
+                        <input id="value" class="ma-input" maxlength=-1 type="text" placeholder="请输入value" name="data" value="{{data}}" bindinput="dataChange"></input>
+                    </view>
+                </view>
+            </view>
+            <view class="btn-area">
+                <button class="setStorage" type="primary" bindtap="setStorage">同步存储数据</button>
+                <button class="getStorage" bindtap="getStorage">同步读取数据</button>
+                <button class="clearStorage" bindtap="clearStorage">清理数据</button>
+                <button class="setStorageJson" bindtap="setStorageWithObj">同步存储对象{a:1,b:2}</button>
+                <button class="setStorageJsonArray" bindtap="setStorageWithObjArray">同步存储带数组json</button>
+                <button class="" bindtap="getStorageWithObj">同步读取对象{a:1,b:2}</button>
+                <button class="setStorageDate" bindtap="setStorageWithDate">同步存储日期对象</button>
+                <button class="getStorageDate" bindtap="getStorageWithDate">同步读取日期对象</button>
+                <button class="setStoragefun" bindtap="setStorageWithAarryBuffer">同步存储不支持的类型</button>
+                <button class="getStoragefun" bindtap="getStorageWithAarryBuffer">同步存储不支持的类型</button>
+
+
+            </view>
+        </view>
+    </view>
+    <template is="foot" />
+</view>
+

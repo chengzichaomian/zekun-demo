@@ -1,0 +1,14 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'application-event', desc: '应用级事件'}}" />
+    <view class="page-body">
+        <button class="onAppShow1" type="primary" bindtap="invokePay">触发支付</button>
+    </view>
+    <view class="text-area">
+        <view class="message" style="white-space: pre-line;">{{detail}}</view>
+    </view>
+    <template is="foot" />
+</view>
+

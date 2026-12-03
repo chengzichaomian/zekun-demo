@@ -1,0 +1,81 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'RecorderManager'}}" />
+
+    <view class="page-body">
+        <view class="weui-cells weui-cells_after-title page-section-following">
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">时长</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <input id="duration" class="weui-input" type="text" placeholder="输入录音时长" name="duration" model:value="{{duration}}"></input>
+                </view>
+            </view>
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">通道数</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <input id="number-of-channels" class="weui-input" type="text" placeholder="输入录音通道数" name="numberOfChannels" model:value="{{numberOfChannels}}" maxlength="-1"></input>
+                </view>
+            </view>
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">采样率</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <input id="sample-rate" class="weui-input" type="text" placeholder="输入采样率" name="sampleRate" model:value="{{sampleRate}}"></input>
+                </view>
+            </view>
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">编码码率</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <input id="encode-bit-rate" class="weui-input" type="text" placeholder="输入编码码率" name="encodeBitRate" model:value="{{encodeBitRate}}"></input>
+                </view>
+            </view>
+        </view>
+        <view class="btn-area">
+            <button class="recordOp recorder-start" bindtap="recorderStart" type='primary'>开始录音</button>
+            <button class="recordOp recorder-pause" bindtap="recorderPause" type='primary'>暂停录音</button>
+            <button class="recordOp recorder-resume" bindtap="recorderResume" type='primary'>继续录音</button>
+            <button class="recordOp recorder-stop" bindtap="recorderStop" type='primary'>停止录音</button>
+            <button class="recordOp" bindtap="clearListeners" type='warn'>取消监听</button>
+        </view>
+
+        <view class="weui-cells weui-cells_after-title page-section-following">
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">录音文件</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <input id="file-path" class="weui-input" type="text" placeholder="输入文件地址" name="filePath" model:value="{{filePath}}"></input>
+                </view>
+            </view>
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">播放时长</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <input id="play-duration" class="weui-input" type="text" placeholder="输入播放时长" name="playDuration" model:value="{{playDuration}}"></input>
+                </view>
+            </view>
+        </view>
+        <view class="btn-area">
+            <button class="playOp play-voice" bindtap="playVoice" type='primary'>开始播放</button>
+            <button class="playOp stop-voice" bindtap="stopVoice" type='primary'>停止播放</button>
+        </view>
+    </view>
+
+    <view class="page-body-info page-section-gap info-text page-section-following">
+        <view class="page-body-title page-section-title">执行结果</view>
+        <text class="page-body-text-screen-brightness api-result">{{info}}</text>
+    </view>
+
+    <template is="foot" />
+</view>
+

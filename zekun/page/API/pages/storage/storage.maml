@@ -1,0 +1,45 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'get/set/clearStorage'}}" />
+
+    <view class="page-body">
+        <view class="page-section">
+            <view class="ma-cells ma-cells_after-title">
+                <view class="ma-cell ma-cell_input">
+                    <view class="ma-cell__hd">
+                        <view class="ma-label">key</view>
+                    </view>
+                    <view class="ma-cell__bd">
+                        <input id="key" class="ma-input" type="text" placeholder="请输入key" name="key" value="{{key}}" bindinput="keyChange"></input>
+                    </view>
+                </view>
+                <view class="ma-cell ma-cell_input">
+                    <view class="ma-cell__hd">
+                        <view class="ma-label">value</view>
+                    </view>
+                    <view class="ma-cell__bd">
+                        <input id="value" class="ma-input" type="text" placeholder="请输入value" name="data" value="{{data}}" bindinput="dataChange"></input>
+                    </view>
+                </view>
+            </view>
+            <view class="btn-area">
+                <button class="setStorage" type="primary" bindtap="setStorage">存储数据</button>
+                <button class="getStorage" bindtap="getStorage">读取数据</button>
+                <button class="setStorageWithEncryption" type="primary" bindtap="setStorageWithEncryption">加密存储数据</button>
+                <button class="getStorageWithEncryption" bindtap="getStorageWithEncryption">加密读取数据</button>
+                <button class="getStorageInfo" bindtap="getStorageInfo">获取当前storage</button>
+                <button class="removeStorage" bindtap="removeStorage">移除数据</button>
+                <button class="clearStorage" bindtap="clearStorage">清理数据</button>
+                <button class="setStorage" bindtap="setStorageWithObj">存储对象{a:1,b:2}</button>
+                <button class="getStorage" bindtap="getStorageWithObj">读取对象{a:1,b:2}</button>
+
+                <button class="setStorage" bindtap="setStorageWithObjNull">存储对象{a:1,b:null}</button>
+                <button class="getStorage" bindtap="getStorageWithObjNull">读取对象{a:1,b:null}</button>
+            </view>
+        </view>
+    </view>
+    <template is="foot" />
+</view>
+

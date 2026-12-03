@@ -1,0 +1,74 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'WebSocket'}}" />
+
+    <view class="page-body">
+        <view class="page-section">
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell">
+                    <view class="weui-cell__bd">ws url</view>
+                    <input class="weui-cell__ft" model:value="{{wsUrl}}" id=wsurl placeholder="输入ws服务地址" style="width: 80%; text-align: left"></input>
+                </view>
+                <view class="weui-cell">
+                    <view class="weui-cell__bd">code（关闭时）</view>
+                    <input class="weui-cell__ft" model:value="{{closeCode}}" id=closecode placeholder="输入close状态码" type="number" style="width: 62%; text-align: left"></input>
+                </view>
+                <view class="weui-cell">
+                    <view class="weui-cell__bd">reason（关闭时）</view>
+                    <input class="weui-cell__ft" model:value="{{closeReason}}" id=closereason placeholder="输入close原因" style="width: 62%; text-align: left"></input>
+                </view>
+                <view class="weui-cell weui-cell_switch">
+                    <view class="weui-cell__bd">Socket状态</view>
+                    <view class="weui-cell__ft">
+                        <switch bindchange="toggleSocket" disabled="{{!hasLogin}}" />
+                    </view>
+                </view>
+                <view class="weui-cell">
+                    <view class="weui-cell__bd">消息</view>
+                    <input class="weui-cell__ft" model:value="{{messageToSend}}" id=websockermsg placeholder="输入要发送的消息" style="width: 80%; text-align: left"></input>
+                </view>
+            </view>
+        </view>
+        <view class="btn-area">
+            <button type="primary" size="40" bindtap="sendMessage" loading="{{loading}}" id=send>点我发送</button>
+        </view>
+
+        <!-- <view ma:if="{{image && image.length > 0}}" class="weui-uploader__files my-uploader">
+            <image class="weui-uploader__img" src="{{image}}"></image>
+            <button type="warn" size="mini" bindtap="deleteImage">删除图片</button>
+        </view>
+        <view ma:else class="weui-uploader__input-box my-uploader">
+            <view class="weui-uploader__input" bindtap="chooseImage"></view>
+        </view>
+        <view class="btn-area" style="margin-top: 0">
+            <button type="primary" size="40" bindtap="sendArrayBufferMessage" disabled="{{ !image }}">点我发送图像数据</button>
+        </view> -->
+
+        <view class=" weui-cell my-cell">
+            <view class="weui-cell__bd">api的fail回调错误信息：</view>
+            <view class="weui-cell__ft my-weui-cell__ft" id=apifail>{{errMsg}}</view>
+        </view>
+        <view class=" weui-cell my-cell">
+            <view class="weui-cell__bd">监听到的数据 OnOpen：</view>
+            <view class="weui-cell__ft my-weui-cell__ft" id=openmsg>{{onOpenData}}</view>
+        </view>
+        <view class="weui-cell my-cell">
+            <view class="weui-cell__bd ">监听到的数据 OnClose：</view>
+            <view class="weui-cell__ft my-weui-cell__ft" id=closemsg>{{onCloseData}}</view>
+        </view>
+        <view class="weui-cell my-cell">
+            <view class="weui-cell__bd">监听到的数据 OnMessage：（通信消息）</view>
+            <view class="weui-cell__ft my-weui-cell__ft" id=onmsg>{{onMessageData}}</view>
+        </view>
+        <view class="weui-cell my-cell">
+            <view class="weui-cell__bd">监听到的数据 OnError：（错误信息）</view>
+            <view class="weui-cell__ft my-weui-cell__ft" id=OnError>{{onErrorData}}</view>
+        </view>
+
+    </view>
+
+    <template is="foot" />
+</view>
+

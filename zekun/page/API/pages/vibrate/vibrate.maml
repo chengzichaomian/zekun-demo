@@ -1,0 +1,28 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+	<template is="head" data="{{title: 'vibrate'}}" />
+
+	<view class="page-body">
+    <view class="weui-cell weui-cell_input">
+            <view class="weui-cell__hd">
+              <view class="weui-label">振动强度</view>
+            </view>
+            <view class="weui-cell__bd">
+              <picker range="{{type}}" bindchange="typeChange" value="{{typeIndex}}" mode="selector">
+                <view class="weui-input">{{type[typeIndex]}}</view>
+              </picker>
+            </view>
+          </view>
+		<view class="btn-area">
+      <button class="vibrateLong" type="primary" bindtap="vibrateLong">长振动</button>
+      <button class="vibrateShort" type="default" bindtap="vibrateShort">短振动</button>
+		</view>
+    <view class="weui-cell">
+      <view class="weui-cell__bd result">{{result}}</view>
+    </view>
+	</view>
+
+	<template is="foot" />
+</view>

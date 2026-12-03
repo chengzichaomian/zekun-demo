@@ -1,0 +1,7 @@
+.page-body-text-screen-brightness {
+  font-size: 40px;
+}
+
+.page-section-gap {
+  padding: 15px;
+}

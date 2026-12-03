@@ -1,0 +1,39 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+<view class="container">
+    <template is="head" data="{{title: 'setBackground'}}" />
+
+    <view class="page-body">
+        <view class="page-section">
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <view class="weui-cell__hd">
+                        <view class="weui-label">样式</view>
+                    </view>
+                    <view class="weui-cell__bd">
+                        <input id="textStyle" class="weui-input" type="text" placeholder="请输入textStyle" name="textStyle" value="{{textStyle}}" bindinput="textStyleChange"></input>
+                    </view>
+                </view>
+                <view class="weui-cell weui-cell_input">
+                    <view class="weui-cell__hd">
+                        <view class="weui-label">背景颜色</view>
+                    </view>
+                    <view class="weui-cell__bd">
+                        <input id="backgroundColor" class="weui-input" type="text" placeholder="请输入backgroundColor" name="backgroundColor" value="{{backgroundColor}}" bindinput="backgroundColorChange"></input>
+                    </view>
+                </view>
+            </view>
+            <view class="btn-area">
+                <button class="setBackgroundTextStyle" bindtap="setBackgroundTextStyle">设置loading样式</button>
+                <button class="setBackgroundColor" bindtap="setBackgroundColor">设置窗口背景色</button>
+                <button class="onPullDownRefresh" type="primary" bindtap="dropDown">下拉刷新</button>
+            </view>
+            <view class="text-area">
+                <view class="message" style="white-space: pre-line;">{{detail}}</view>
+            </view>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

@@ -1,0 +1,22 @@
+@import '../../../common/lib/weui.mass';
+
+.page-section-following {
+    margin-bottom: 32rpx;
+}
+
+.info-text {
+    padding: 32rpx;
+}
+
+.btn-area {
+    margin-top: 0rpx;
+    margin-bottom: 32rpx;
+}
+
+.weui-cell__hd {
+    margin-right: 16px;
+}
+
+.radio {
+    margin-right: 20rpx;
+}

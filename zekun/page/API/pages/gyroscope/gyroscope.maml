@@ -1,0 +1,17 @@
+
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+  <template is="head" data="{{title: 'gyroscope', desc: '监听陀螺仪变化'}}"/>
+  <view class="page-body">
+    <button class="startGyroscope" type="primary" bindtap="startGyroscope">开始监听陀螺仪数据</button>
+    <button class="stopGyroscope" type="primary" bindtap="stopGyroscope">停止监听陀螺仪数据</button>
+    <button class="onGyroscopeChange" type="primary" bindtap="onGyroscopeChange">监听陀螺仪数据变化事件</button>
+    <button class="offGyroscopeChange" type="primary" bindtap="offGyroscopeChange">取消监听陀螺仪数据变化事件</button>
+    <view class="text-area">
+      <text>{{detail}}</text>
+    </view>
+    </view>
+  <template is="foot" />
+</view>

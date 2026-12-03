@@ -1,0 +1,23 @@
+.cover-view{
+  margin-top: 80rpx;
+  font-size: 36rpx;
+}
+
+.c-cover-view {
+  color: white;
+  height:200rpx;
+  width:200rpx;
+  opacity:0.8;
+  display: inline-block;
+}
+.red {
+  background:red;
+}
+.green {
+  background:green;
+}
+.yellow {
+  background:yellow;
+  color: #000;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}

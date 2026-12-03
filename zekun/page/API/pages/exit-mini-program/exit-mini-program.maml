@@ -1,0 +1,45 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<sjs module="utils">
+    module.exports.stringify = function(obj) {
+        return JSON.stringify(obj, null, 2)
+    }
+</sjs>
+
+<view class="container">
+    <template is="head" data="{{title: 'exitMiniProgram'}}" />
+
+    <view class="text-box" scroll-y="true">
+        <text space="ensp" class="api-result">{{ utils.stringify(apiResult) }}</text>
+    </view>
+
+    <view class="page-body">
+        <view class="page-section-title">退出当前小程序</view>
+        <view class="weui-cells weui-cells_after-title" style="padding: 8px 0px; box-sizing: border-box;">
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">清除缓存</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <radio-group bindchange="handleFormRadioChange" data-target-obj="formData" data-target-prop="clearCache">
+                        <label class="radio">
+                            <radio id="radio1" value="false" checked="true" />否
+                        </label>
+                        <label class="radio">
+                            <radio id="radio2" value="true" />是
+                        </label>
+                    </radio-group>
+                </view>
+            </view>
+        </view>
+        <view class="btn-area">
+            <view class='wrapper'>
+                <button class="exit-mini-program" bindtap="exitMiniProgram" type='primary'>exitMiniProgram</button>
+            </view>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

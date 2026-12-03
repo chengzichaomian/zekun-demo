@@ -1,0 +1,109 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'loadFontFace'}}" />
+
+    <view class="page-body">
+        <view class="weui-cells weui-cells_after-title page-section-following">
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">全局生效</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <switch class="weui-input" checked="{{global}}" bindchange="isGlobalChange" />
+                </view>
+            </view>
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">字体名称</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <input id="family" class="weui-input" type="text" placeholder="输入字体的家族名称" name="family" model:value="{{family}}"></input>
+                </view>
+            </view>
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">下载链接</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <input id="source" class="weui-input" type="text" placeholder="输入字体的网络链接" name="source" model:value="{{source}}" maxlength="-1"></input>
+                </view>
+            </view>
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">字体样式</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <input id="style" class="weui-input" type="text" placeholder="输入字体的变体" name="style" model:value="{{style}}"></input>
+                </view>
+            </view>
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">字体粗细</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <input id="weight" class="weui-input" type="text" placeholder="输入字体的变体" name="weight" model:value="{{weight}}"></input>
+                </view>
+            </view>
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">字体变体</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <input id="variant" class="weui-input" type="text" placeholder="输入字体的变体" name="variant" model:value="{{variant}}"></input>
+                </view>
+            </view>
+        </view>
+        <view class="page-section page-section-gap">
+            <view class="page-section-title">加载结果： {{info.status}}</view>
+            <button class="downloadFile" bindtap="loadFontFace" type="primary">动态加载字体</button>
+        </view>
+        <view class="page-body-info page-section-gap example-text">
+            <view class="page-body-title page-section-title">演示文本</view>
+            <text class="page-body-text-screen-brightness display-text" style="font-family: {{displayFamily}}; font-style: {{disPlayStyle}}; font-weight: {{disPlayWeight}}; font-variant: {{disPlayVariant}}">{{sampleText}}</text>
+        </view>
+        <view class="weui-cells weui-cells_after-title">
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">演示字体</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <input id="display-family" class="weui-input" type="text" placeholder="输入演示文本的字体名称" name="downloadUrl" model:value="{{displayFamily}}"></input>
+                </view>
+            </view>
+        </view>
+        <view class="page-section page-section-gap">
+            <view class="page-section">
+                <view class="page-section-title">演示字体样式</view>
+                <radio-group bindchange="disPlayFontStyleChange">
+                    <label class="radio display-font-style-{{item.value}}" ma:for="{{ disPlayFontStyles }}" ma:key="{{ item.value }}">
+                        <radio id="{{ item.value }}" value="{{ item.value }}" checked="{{ item.checked }}" />
+                        {{ item.value }}
+                    </label>
+                </radio-group>
+            </view>
+            <view class="page-section">
+                <view class="page-section-title">演示字体粗细</view>
+                <radio-group bindchange="disPlayFontWeightChange">
+                    <label class="radio display-font-weight-{{item.value}}" ma:for="{{ disPlayFontWeights }}" ma:key="{{ item.value }}">
+                        <radio id="{{ item.value }}" value="{{ item.value }}" checked="{{ item.checked }}" />
+                        {{ item.value }}
+                    </label>
+                </radio-group>
+            </view>
+            <view class="page-section">
+                <view class="page-section-title">演示字体变体</view>
+                <radio-group bindchange="disPlayFontVariantsChange">
+                    <label class="radio display-font-variant-{{item.value}}" ma:for="{{ disPlayFontVariants }}" ma:key="{{ item.value }}">
+                        <radio id="{{ item.value }}" value="{{ item.value }}" checked="{{ item.checked }}" />
+                        {{ item.value }}
+                    </label>
+                </radio-group>
+            </view>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

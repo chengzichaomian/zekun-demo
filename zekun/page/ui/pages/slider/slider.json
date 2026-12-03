@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "slider",
+  "usingComponents": {
+    "maui-slider": "../../components/slider/index"
+  }
+}

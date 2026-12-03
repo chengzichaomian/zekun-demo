@@ -1,0 +1,10 @@
+<import src="../../page/common/head.maml" />
+
+<view class="box">
+    <view>
+        我是relation
+    </view>
+    <button bindtap="getNodes">调用getRelationNodes</button>
+    <slot></slot>
+</view>
+

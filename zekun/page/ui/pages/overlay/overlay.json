@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "遮罩层",
+  "usingComponents": {
+    "maui-overlay": "../../components/overlay/index"
+  }
+}

@@ -1,0 +1,31 @@
+<view>
+    <maui-dialog title="弹窗" message="测试内容" show="{{currentDialog === 'dialog1'}}" overlay="{{testOverlay}}" bindclose="testClose" bindconfirm="testConfirm" bindcancel="testCancel" close-on-click-overlay></maui-dialog>
+    <maui-dialog message="测试内容" show="{{currentDialog === 'dialog2'}}" bindclose="testClose" bindconfirm="testConfirm" bindcancel="testCancel" close-on-click-overlay></maui-dialog>
+    <maui-dialog title="弹窗" message="测试内容" show="{{currentDialog === 'dialog3'}}" showCancelButton bindclose="testClose" bindconfirm="testConfirm" bindcancel="testCancel" close-on-click-overlay></maui-dialog>
+
+    <maui-dialog title="这是标题" titleStyle="color: red" message="测试内容" show="{{currentDialog === 'dialog4'}}" bindclose="testClose" bindconfirm="testConfirm" bindcancel="testCancel" close-on-click-overlay></maui-dialog>
+    <maui-dialog title="这是信息" messageStyle="color: red" message="测试内容" show="{{currentDialog === 'dialog5'}}" bindclose="testClose" bindconfirm="testConfirm" bindcancel="testCancel" close-on-click-overlay></maui-dialog>
+    <maui-dialog title="这是信息" customStyle="color:blue" message="测试内容" show="{{currentDialog === 'dialog6'}}" bindclose="testClose" bindconfirm="testConfirm" bindcancel="testCancel" close-on-click-overlay></maui-dialog>
+
+    <maui-dialog title="不显示遮罩层" overlay="{{ showDialog }}" message="测试内容" show="{{currentDialog === 'dialog7'}}" bindclose="testClose" bindconfirm="testConfirm" bindcancel="testCancel" close-on-click-overlay></maui-dialog>
+    <maui-dialog title="自定义遮罩层样式" overlayStyle="background-color: yellow" message="测试内容" show="{{currentDialog === 'dialog8'}}" bindclose="testClose" bindconfirm="testConfirm" bindcancel="testCancel" close-on-click-overlay></maui-dialog>
+
+    <maui-cell-group title="基础用法">
+        <maui-cell title="提示弹窗" bindclick="showDialog" value=">" data-dialog-value="dialog1" />
+        <maui-cell title="提示弹窗(无标题)" bindclick="showDialog" value=">" data-dialog-value="dialog2" />
+        <maui-cell title="带取消弹窗" bindclick="showDialog" value=">" data-dialog-value="dialog3" />
+    </maui-cell-group>
+
+    <maui-cell-group title="自定义样式">
+        <maui-cell title="修改标题样式" bindclick="showDialog" value=">" data-dialog-value="dialog4" />
+        <maui-cell title="修改信息样式" bindclick="showDialog" value=">" data-dialog-value="dialog5" />
+        <maui-cell title="修改自定义样式" bindclick="showDialog" value=">" data-dialog-value="dialog6" />
+    </maui-cell-group>
+
+    <maui-cell-group title="遮罩层">
+        <maui-cell title="不显示遮罩层" bindclick="showDialog" value=">" data-dialog-value="dialog7" />
+        <maui-cell title="自定义遮罩层样式" bindclick="showDialog" value=">" data-dialog-value="dialog8" />
+    </maui-cell-group>
+
+</view>
+

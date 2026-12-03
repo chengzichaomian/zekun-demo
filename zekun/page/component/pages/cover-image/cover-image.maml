@@ -1,0 +1,13 @@
+<import src="../../../common/head.maml"/>
+<import src="../../../common/foot.maml"/>
+
+<view class="container">
+	<template is="head" data="{{title: 'cover-image'}}" />
+
+  <camera device-position="back" flash="off" binderror="error" style="width: 100%; height: 300px;">
+    <cover-image class="cover-image" 
+    src="https://img.jianbihua.com/sites/default/files/styles/photo640x425logofull/public/images/2020-08/20200824151352_903065.jpg">
+    </cover-image>
+  </camera>
+	<template is="foot" />
+</view>

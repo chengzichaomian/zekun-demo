@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "view",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 10
+}

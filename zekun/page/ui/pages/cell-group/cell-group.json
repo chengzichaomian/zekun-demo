@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Cell-group",
+  "usingComponents": {
+    "maui-cell-group": "../../components/cell-group/index",
+    "maui-cell": "../../components/cell/index"
+  }
+}

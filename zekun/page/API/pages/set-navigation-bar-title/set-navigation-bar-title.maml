@@ -1,0 +1,26 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+<view class="container">
+    <template is="head" data="{{title: 'setNavigationBarTitle'}}" />
+
+    <form class="page-body" bindsubmit="setNavigationBarTitle">
+        <view class="weui-cells weui-cells_after-title">
+            <view class="weui-cell weui-cell_input">
+                <view class="weui-cell__hd">
+                    <view class="weui-label">页面标题</view>
+                </view>
+                <view class="weui-cell__bd">
+                    <input id="setNavigationBarTitle" class="weui-input" type="text" placeholder="请输入页面标题并点击设置即可" name="title"></input>
+                </view>
+            </view>
+        </view>
+        <view class="btn-area">
+            <button class="setNavigationBarTitle" type="primary" formType="submit">设置</button>
+            <button class="setNavigationBarTitleFail" type="primary" bindtap="setNavigationBarTitleFail">无title设置</button>
+
+        </view>
+    </form>
+
+    <template is="foot" />
+</view>
+

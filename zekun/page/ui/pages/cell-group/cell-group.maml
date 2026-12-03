@@ -1,0 +1,27 @@
+<view class="container">
+    <view class="page-body border-card">
+        <view class="page-section">
+            <view class="page-section-title">分组标题</view>
+            <maui-cell-group title="分组1">
+                <maui-cell title="单元格" value="内容" />
+                <maui-cell title="单元格" value="内容" border="{{false}}" />
+            </maui-cell-group>
+            <maui-cell-group title="分组2">
+                <maui-cell title="单元格" value="内容" border="{{false}}" />
+            </maui-cell-group>
+        </view>
+        <view class="page-section">
+            <view class="page-section-title">展示卡片风格</view>
+            <maui-cell-group inset>
+                <maui-cell title="单元格" value="内容" border="{{false}}" />
+            </maui-cell-group>
+        </view>
+        <view class="page-section">
+            <view class="page-section-title">不显示外边框</view>
+            <maui-cell-group border="{{false}}">
+                <maui-cell title="单元格" value="内容" border="{{false}}" />
+            </maui-cell-group>
+        </view>
+    </view>
+</view>
+

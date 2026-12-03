@@ -1,0 +1,17 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'pageScrollTo'}}" />
+
+    <view class="page-body">
+        <view class="btn-area" id="buttonContainer">
+            <button class="bottom" type="primary" bindtap="pageScrollToBottom">滚动到底部</button>
+            <view class="content">内容部分,往下滑</view>
+            <button class="top" type="primary" bindtap="pageScrollToTop">滚动到顶部</button>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

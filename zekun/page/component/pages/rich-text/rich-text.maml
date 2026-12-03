@@ -1,0 +1,37 @@
+<import src="../../../common/head.maml"/>
+<import src="../../../common/foot.maml"/>
+
+<view class="container">
+	<template is="head" data="{{title: 'rich-text'}}" />
+
+	<view class="page-body">
+  <view class="page-section">
+    <view class="page-section-title">简单html字符串渲染</view>
+    <view class="rich-text-wrp">
+      <rich-text nodes="{{html}}" space="nbsp" class="rich-text1"></rich-text>
+    </view>
+  </view>
+
+  <view class="page-section">
+    <view class="page-section-title">简单节点列表渲染</view>
+    <view class="rich-text-wrp">
+      <rich-text nodes="{{nodes}}" space="nbsp"></rich-text>
+    </view>
+  </view>
+
+  <view class="page-section">
+    <view class="page-section-title">复杂html字符串渲染</view>
+    <view class="rich-text-wrp">
+      <rich-text nodes="{{html2}}"></rich-text>
+    </view>
+  </view>
+
+  <view class="page-section">
+    <view class="page-section-title">复杂节点列表渲染</view>
+    <view class="rich-text-wrp">
+      <rich-text nodes="{{nodes2}}"></rich-text>
+    </view>
+  </view>
+  </view>
+	<template is="foot" />
+</view>

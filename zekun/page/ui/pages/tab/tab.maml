@@ -1,0 +1,52 @@
+<view>
+    <import src="../../../common/head.maml" />
+    <import src="../../../common/foot.maml" />
+
+
+    <template is="head" data="{{title: '基础用法'}}" />
+    <maui-tabs>
+        <maui-tab title="标签一">内容一</maui-tab>
+        <maui-tab title="标签二">标签二</maui-tab>
+        <maui-tab title="标签三">标签三</maui-tab>
+    </maui-tabs>
+
+
+    <template is="head" data="{{title: '标签栏滚动'}}" />
+    <maui-tabs bindscroll="onScroll" sticky offset-top="{{ 50 }}">
+        <maui-tab title="标签一test">
+            <view style="height: 200px;background-color: white"> 粘性布局</view>
+        </maui-tab>
+        <maui-tab title="标签二">标签二</maui-tab>
+        <maui-tab title="标签三">标签三</maui-tab>
+        <maui-tab title="标签四">标签四</maui-tab>
+        <maui-tab title="标签五">标签五</maui-tab>
+        <maui-tab title="标签六">标签六</maui-tab>
+    </maui-tabs>
+
+    <template is="head" data="{{title: '样式风格'}}" />
+    <maui-tabs type="card">
+        <maui-tab title="标签一">内容一</maui-tab>
+        <maui-tab title="标签二">标签二</maui-tab>
+        <maui-tab title="标签三">标签三</maui-tab>
+    </maui-tabs>
+
+    <template is="head" data="{{title: '展示外边框'}}" />
+    <maui-tabs border>
+        <maui-tab title="标签一">
+            <view style="height: 200px;background-color: white">内容一</view>
+        </maui-tab>
+        <maui-tab title="标签二">标签二</maui-tab>
+        <maui-tab title="标签三">标签三</maui-tab>
+    </maui-tabs>
+
+    <template is="head" data="{{title: '绑定事件before-change'}}" />
+    <maui-tabs bind:beforechange="onBeforeChange" use-before-change>
+        <maui-tab title="标签一">内容一</maui-tab>
+        <maui-tab title="标签二">标签二</maui-tab>
+        <maui-tab title="标签三">标签三</maui-tab>
+    </maui-tabs>
+
+
+    <view style="height: 10000px"></view>
+</view>
+

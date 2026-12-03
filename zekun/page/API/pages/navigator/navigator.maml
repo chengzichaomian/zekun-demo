@@ -1,0 +1,44 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+	<template is="head" data="{{title: 'navigate'}}" />
+
+	<view class="page-body">
+		<view class="btn-area">
+			<view class='wrapper'>
+				<view>
+					保留当前页面，跳转到应用内的某个页面。但是不能跳到 tabbar 页面。
+				</view>
+				<button class="navigateTo" bindtap="navigateTo" type='primary'>navigateTo</button>
+			</view>
+
+			<view class='wrapper'>
+				<view>
+					关闭当前页面，返回上一页面或多级页面。
+				</view>
+				<button class="navigateBack" bindtap="navigateBack" type='primary'>navigateBack</button>
+			</view>
+			<view class='wrapper'>
+				<view>
+					关闭当前页面，跳转到应用内的某个页面。但是不允许跳转到 tabbar 页面。
+				</view>
+				<button class="redirectTo" bindtap="redirectTo" type='primary'>redirectTo</button>
+			</view>
+			<view class='wrapper'>
+				<view>
+					跳转到 tabBar 页面，并关闭其他所有非 tabBar 页面
+				</view>
+				<button class="switchTab" bindtap="switchTab" type='primary'>switchTab</button>
+			</view>
+			<view class='wrapper'>
+				<view>
+					关闭所有页面，打开到应用内的某个页面
+				</view>
+				<button class="reLaunch" bindtap="reLaunch" type='primary'>reLaunch</button>
+			</view>
+		</view>
+	</view>
+
+	<template is="foot" />
+</view>

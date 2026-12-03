@@ -1,0 +1,63 @@
+@import '../../../common/lib/weui.mass';
+
+.operation-radio-view {
+  margin: 10px;
+}
+
+.split-line {
+  margin: 0 25rpx 50rpx 25rpx;
+  width: 95%;
+  height: 2rpx;
+  background-color: #d8d8d8;
+}
+
+textarea {
+  width: 700rpx;
+  padding: 25rpx 0;
+}
+
+.textarea-wrp {
+  padding: 0 25rpx;
+  background-color: #fff;
+}
+
+.page-section {
+  width: 100%;
+  margin-bottom: 60rpx;
+}
+
+.page-section-following {
+  margin-bottom: 10rpx;
+}
+
+.page-section:last-child{
+  margin-bottom: 0;
+}
+
+.page-section-title{
+  font-size: 28rpx;
+  color: #999999;
+  margin-bottom: 10rpx;
+  padding-left: 30rpx;
+  padding-right: 30rpx;
+}
+
+.radio {
+  margin-right: 20rpx;
+}
+
+.radio-readdir_mkdir_exists_unlink {
+  display: flex;
+}
+
+.textarea {
+  height: 5rem;
+}
+
+.checkbox {
+  margin: 20rpx;
+}
+
+.result-text {
+  line-break: anywhere;
+}

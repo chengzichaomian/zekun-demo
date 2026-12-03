@@ -1,0 +1,84 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'ui-button'}}" />
+
+    <view class="page-body">
+        <view class="btn-area">
+            <text class="title">按钮类型</text>
+            <view class="row">
+                <maui-button id="defaultBtn" class="demo-margin-right">默认按钮</maui-button>
+                <maui-button id="primaryBtn" type="primary" class="demo-margin-right">主要按钮</maui-button>
+                <maui-button id="infoBtn" type="info">信息按钮</maui-button>
+            </view>
+            <maui-button id="dangerBtn" type="danger" class="demo-margin-right">危险按钮</maui-button>
+            <maui-button id="warningBtn" type="warning">警告按钮</maui-button>
+            <maui-button id="errorBtn" type="123">错误类型</maui-button>
+            <maui-button id="Btn">无类型按钮</maui-button>
+            <maui-button id="twotype" type="warning" plain>朴素按钮告警</maui-button>
+            <maui-button id="threetype" type="warning" plain color=rgb(0,255,255) class="demo-margin-right">几种类型组合</maui-button>
+        </view>
+        <view class="btn-area">
+            <text class="title">朴素按钮</text>
+            <maui-button type="primary" plain class="demo-margin-right">朴素按钮</maui-button>
+            <maui-button type="info" plain>朴素按钮</maui-button>
+        </view>
+        <view class="btn-area">
+            <text class="title">细边框</text>
+            <maui-button type="primary" plain hairline class="demo-margin-right">细边框按钮</maui-button>
+            <maui-button type="info" plain hairline>细边框按钮</maui-button>
+        </view>
+        <view class="btn-area">
+            <text class="title">禁用状态</text>
+            <maui-button id="disabled1" type="primary" disabled class="demo-margin-right" bind:tap="defaultTap">禁用状态</maui-button>
+            <maui-button id="disabled2" type="info" disabled bind:click="defaultTap">禁用状态</maui-button>
+            <maui-button id="disabled3" type="info" bind:click="defaultTap">点击触发事件</maui-button>
+        </view>
+        <view class="btn-area">
+            <text class="title">加载状态</text>
+            <maui-button id=load1 loading type="primary" loading-type="circular " class="demo-margin-right" />
+            <maui-button id=load2 loading type="primary" loading-type="spinner" class="demo-margin-right" />
+            <maui-button id=load3 loading type="info" loading-size="10px" loading-text="加载中..." />
+        </view>
+        <view class="btn-area">
+            <text class="title">按钮形状</text>
+            <maui-button id="shape1" type="primary" round square class="demo-margin-right">形状优先级</maui-button>
+            <maui-button id="shape2" type="info" round>圆形按钮</maui-button>
+            <maui-button id="shape3" type="info" square> 方形按钮</maui-button>
+        </view>
+        <view class="btn-area">
+            <text class="title">图标按钮</text>
+            <maui-button plain type="primary" icon="/image/zekun_title.png">按钮</maui-button>
+            <maui-button id=icon2 type="primary" icon="/image/autobutton.gif">按钮</maui-button>
+        </view>
+        <view class="btn-area">
+            <text class="title">按钮尺寸</text>
+            <maui-button id="large" type="primary" size="large" block custom-style="{{customStyle}}">大号按钮</maui-button>
+            <maui-button id="normal" type="primary" class="demo-margin-right">普通按钮</maui-button>
+            <maui-button id="small" type="primary" size="small" class="demo-margin-right">小型按钮</maui-button>
+            <maui-button id="mini" type="primary" size="mini">迷你按钮</maui-button>
+        </view>
+        <view class="btn-area">
+            <text class="title">块级元素</text>
+            <maui-button id="block1" type="primary">普通元素</maui-button>
+            <maui-button id="block2" type="primary" block>块级元素</maui-button>
+        </view>
+        <view class="btn-area">
+            <text class="title">自定义颜色</text>
+            <maui-button id=color1 color="#7232dd" type="123" class="demo-margin-right">单色按钮</maui-button>
+            <maui-button id=color2 color="#7232dd" plain class="demo-margin-right">单色按钮</maui-button>
+            <maui-button id=color3 color="linear-gradient(to right, #4bb0ff, #6149f6)">渐变色按钮</maui-button>
+        </view>
+
+        <view class="btn-area">
+            <text class="title">自定义样式</text>
+            <maui-button id=custom1 hairline custom-style="{{ButtoncustomStyle}}">自定义样式</maui-button>
+
+        </view>
+
+    </view>
+
+    <template is="foot" />
+</view>
+

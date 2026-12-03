@@ -1,0 +1,35 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'get/set/ClipboardData'}}" />
+
+    <view class="page-body">
+        <view class="ma-cells ma-cells_after-title">
+            <view class="ma-cell ma-cell_input">
+                <view class="ma-cell__hd">
+                    <view class="ma-label">Copy</view>
+                </view>
+                <view class="ma-cell__bd">
+                    <input class="weui-input copy" type="text" name="key" value="{{value}}" bindinput="valueChanged"></input>
+                </view>
+            </view>
+            <view class="ma-cell ma-cell_input">
+                <view class="ma-cell__hd">
+                    <view class="ma-label">Paste</view>
+                </view>
+                <view class="ma-cell__bd">
+                    <input class="weui-input paste" type="text" value="{{pasted}}"></input>
+                </view>
+            </view>
+        </view>
+
+        <view class="btn-area">
+            <button class="setClipboardData" type="primary" bindtap="copy">复制</button>
+            <button class="getClipboardData" bindtap="paste">粘贴</button>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

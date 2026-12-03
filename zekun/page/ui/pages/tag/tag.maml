@@ -1,0 +1,41 @@
+ <view class="container">
+     <view class="page-body">
+         <view class="page-section">
+             <view class="page-section-title">基础用法</view>
+             <maui-cell-group inset>
+                 <maui-cell title="primary类型"> <maui-tag type="primary">标签</maui-tag></maui-cell>
+                 <maui-cell title="success类型"> <maui-tag type="success">标签</maui-tag></maui-cell>
+                 <maui-cell title="danger类型"> <maui-tag type="danger">标签</maui-tag></maui-cell>
+                 <maui-cell title="warning类型"> <maui-tag type="warning">标签</maui-tag></maui-cell>
+             </maui-cell-group>
+         </view>
+
+         <view class="page-section">
+             <view class="page-section-title">样式风格</view>
+             <maui-cell-group title="不同标签">
+                 <maui-cell title="空心样式"> <maui-tag plain type="primary">标签</maui-tag></maui-cell>
+                 <maui-cell title="圆角样式"> <maui-tag round type="success">标签</maui-tag></maui-cell>
+                 <maui-cell title="标记样式"> <maui-tag mark type="danger">标签</maui-tag></maui-cell>
+                 <maui-cell title="可关闭标签"> <maui-tag plain type="primary" color="#7232dd" ma:if="{{isOpen}}" closeable={{true}} bindclose="onClose">标签</maui-tag></maui-cell>
+             </maui-cell-group>
+         </view>
+
+         <view class="page-section">
+             <view class="page-section-title">标签大小</view>
+             <maui-cell-group inset>
+                 <maui-cell title="小号标签"> <maui-tag type="primary">标签</maui-tag></maui-cell>
+                 <maui-cell title="中号标签"> <maui-tag size="medium" type="primary">标签</maui-tag></maui-cell>
+                 <maui-cell title="大号标签"> <maui-tag size="large" type="primary">标签</maui-tag></maui-cell>
+             </maui-cell-group>
+         </view>
+         <view class="page-section">
+             <view class="page-section-title">自定义颜色</view>
+             <maui-cell-group inset>
+                 <maui-cell title="背景颜色"> <maui-tag type="primary" color="#7232dd">标签</maui-tag></maui-cell>
+                 <maui-cell title="文字颜色"> <maui-tag type="primary" color="#ffe1e1" text-color="#ad0000">标签</maui-tag></maui-cell>
+                 <maui-cell title="空心颜色"> <maui-tag plain type="primary" color="#7232dd">标签</maui-tag></maui-cell>
+             </maui-cell-group>
+         </view>
+     </view>
+ </view>
+

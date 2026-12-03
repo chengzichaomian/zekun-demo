@@ -1,0 +1,24 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'toast'}}" />
+
+    <view class="page-body">
+        <view class="btn-area">
+            <button id="successToast" bindtap="popSuccess" type='primary'>成功</button>
+            <button id="errorToast" bindtap="popError" type='warn'>失败</button>
+            <button id="loadingToast" bindtap="popLoading" type='default'>等待</button>
+            <button id="imgToast" bindtap="popimage" type='primary'>图片</button>
+            <button id="otherToast" bindtap="popOther" type='default'>其他</button>
+            <button id="maskToast" bindtap="mask" type='primary'>显示蒙层</button>
+            <button id="closeToast" bindtap="close">关闭提示框</button>
+
+            <input model:value="{{toastTitle}}" placeholder="输入要显示的文字" style="margin-top: 20px; border: 1px solid #1aad19;"></input>
+            <button id="inputToast" bindtap="popInput" type='primary'>显示输入的文字</button>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

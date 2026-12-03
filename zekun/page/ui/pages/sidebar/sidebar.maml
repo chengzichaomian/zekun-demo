@@ -1,0 +1,37 @@
+    <import src="../../../common/head.maml" />
+    <import src="../../../common/foot.maml" />
+
+    <view>
+        <template is="head" data="{{title: '基础用法'}}" />
+        <maui-sidebar title="标题" activeKey="{{ 0 }}">
+            <maui-sidebar-item title="标签一" />
+            <maui-sidebar-item title="标签二" />
+            <maui-sidebar-item title="标签三" />
+        </maui-sidebar>
+
+        <template is="head" data="{{title: '徽标提示'}}" />
+        <maui-sidebar title="标题" activeKey="{{ 0 }}">
+            <maui-sidebar-item dot title="标签一" />
+            <maui-sidebar-item badge="5" title="标签二" />
+            <maui-sidebar-item info="99+" title="标签三" />
+        </maui-sidebar>
+
+        <template is="head" data="{{title: '禁用选项'}}" />
+        <maui-sidebar title="标题" activeKey="{{ 0 }}">
+            <maui-sidebar-item title="标签一" />
+            <maui-sidebar-item disabled title="标签二" />
+            <maui-sidebar-item title="标签三" />
+        </maui-sidebar>
+
+        <template is="head" data="{{title: '监听点击'}}" />
+        <view class="menuArea">
+            <maui-sidebar title="标题" activeKey="{{ 0 }}" bindchange="menuChange" style="margin-top: 20px">
+                <maui-sidebar-item title="标签一" />
+                <maui-sidebar-item title="标签二" />
+                <maui-sidebar-item title="标签三" />
+                <maui-sidebar-item title="标签四" />
+            </maui-sidebar>
+            <maui-empty description="{{ placeholderText }}" image="{{ placeholderUrl }}" style="flex: 1;background-color: #fff"></maui-empty>
+        </view>
+    </view>
+

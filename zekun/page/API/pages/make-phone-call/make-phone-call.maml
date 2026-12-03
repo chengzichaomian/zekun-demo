@@ -1,0 +1,19 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+  <template is="head" data="{{title: 'makePhoneCall'}}"/>
+
+  <view class="page-body">
+    <view class="page-section">
+      <view class="desc">请在下方输入电话号码</view>
+      <input id="phoneNum" type="number" name="input" bindinput="bindInput" />
+      <view class="btn-area">
+        <button class="makePhoneCall" type="primary" bindtap="makePhoneCall" disabled="{{disabled}}">拨打</button>
+        <button class="makePhoneCallFail" type="primary" bindtap="makePhoneCallFail">无phoneNumber</button>
+      </view>
+    </view>
+  </view>
+
+  <template is="foot" />
+</view>

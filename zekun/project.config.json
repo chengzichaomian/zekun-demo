@@ -1,0 +1,8 @@
+{
+  "appid": "zekundemoappid0000000000",
+  "projectname": "zekun_app",
+  "description": "小程序示例集工程配置",
+  "setting": {
+    "es5": true
+  }
+}

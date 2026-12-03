@@ -1,0 +1,49 @@
+<view>
+    <view>基础用法</view>
+    <maui-radio-group value="{{ radio1 }}" data-key="radio1" bind:change="onChange">
+        <maui-radio name="1">单选框 1</maui-radio>
+        <maui-radio name="2">单选框 2</maui-radio>
+    </maui-radio-group>
+    <view>禁用所有状态</view>
+    <maui-radio-group disabled value="{{ radio2 }}" data-key="radio2" bind:change="onChange">
+        <maui-radio name="1">单选框 1</maui-radio>
+        <maui-radio name="2">单选框 2</maui-radio>
+    </maui-radio-group>
+    <view>自定义形状</view>
+    <maui-radio-group value="{{ radio3 }}" data-key="radio3" bind:change="onChange">
+        <maui-radio name="1" shape='square'>单选框 1</maui-radio>
+        <maui-radio name="2">单选框 2</maui-radio>
+    </maui-radio-group>
+    <view>自定义颜色</view>
+    <maui-radio-group value="{{ radio4 }}" data-key="radio4" bind:change="onChange">
+        <maui-radio name="1" checkedColor='red'>单选框 1</maui-radio>
+        <maui-radio name="2" checkedColor='red'>单选框 2</maui-radio>
+    </maui-radio-group>
+    <view>禁用文本点击</view>
+    <maui-radio-group value="{{ radio5 }}" data-key="radio5" bind:change="onChange">
+        <maui-radio name="1" label-disabled>单选框 1</maui-radio>
+        <maui-radio name="2" labelDisabled>单选框 2</maui-radio>
+    </maui-radio-group>
+    <view>禁用单一单选框</view>
+    <maui-radio-group value="{{ radio6 }}" data-key="radio2" bind:change="onChange">
+        <maui-radio name="1" disabled>单选框 1</maui-radio>
+        <maui-radio name="2">单选框 2</maui-radio>
+        <maui-radio name="3">单选框 3</maui-radio>
+    </maui-radio-group>
+    <view>文本位置变化</view>
+    <maui-radio-group value="{{ radio7 }}" data-key="radio7" bind:change="onChange">
+        <maui-radio name="1" label-position='right'>单选框 1</maui-radio>
+        <maui-radio name="2" labelPosition='left'>单选框 2</maui-radio>
+    </maui-radio-group>
+    <view>排列方向</view>
+    <maui-radio-group value="{{ radio8 }}" data-key="radio8" bind:change="onChange" direction='horizontal'>
+        <maui-radio name="1" label-position='right'>单选框 1</maui-radio>
+        <maui-radio name="2" labelPosition='left'>单选框 2</maui-radio>
+    </maui-radio-group>
+    <view>自定义icon及尺寸</view>
+    <maui-radio-group value="{{ radio9 }}" data-key="radio9" bind:change="onChange">
+        <maui-radio name="1" custom-icon="https://picsum.photos/64/64">单选框 1</maui-radio>
+        <maui-radio name="2" icon-size="30px">单选框 2</maui-radio>
+    </maui-radio-group>
+</view>
+

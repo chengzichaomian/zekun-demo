@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "",
+  "usingComponents": {
+    "maui-row": "../../components/row/index",
+    "maui-col": "../../components/col/index"
+  }
+}

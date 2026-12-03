@@ -1,0 +1,22 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'uploadFile'}}" />
+
+    <view class="page-body">
+        <view class="btn-area">
+            <button class="popuploadFile" bindtap="popuploadFile">文件上传</button>
+            <button class="uploadFile invalid-name" bindtap="uploadFile">文件上传：name为空</button>
+            <button class="uploadFile invalid-url" bindtap="uploadFile2">文件上传：url为空</button>
+            <button class="uploadFile invalid-filePath" bindtap="uploadFile3">文件上传：filePath为空</button>
+            <button class="uploadFileList" bindtap="uploadFileList">多文件上传</button>
+        </view>
+        <view ma:if="{{!!info}}" class='result'>
+            <textarea value="{{info}}" maxlength=-1></textarea>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

@@ -1,0 +1,28 @@
+<view class="index">
+    <view class="index-hd">
+        <view class="index-desc">以下展示小程序组件能力，具体属性参数详见小程序开发文档。</view>
+    </view>
+    <view class="index-bd">
+        <view class="kind-list">
+            <block ma:for="{{list}}" ma:for-item="item" ma:key="{{item.id}}">
+                <view class="kind-list-item">
+                    <view id="{{item.id}}" class="kind-list-{{item.id}} kind-list-item-hd {{item.open ? 'kind-list-item-hd-show' : ''}}" bindtap="kindToggle">
+                        <view class="kind-list-text">{{item.name}}</view>
+                        <image class="kind-list-img kind-list-img-{{item.id}}" src="/page/tabbar/resources/component/kind/{{item.id}}.png" ma:if="{{item.id !=='page-meta'}}"></image>
+                    </view>
+                    <view class="kind-list-item-bd {{item.open ? 'kind-list-item-bd-show' : ''}}">
+                        <view class="navigator-box {{item.open ? 'navigator-box-show' : ''}}">
+                            <block ma:for="{{item.pages}}" ma:for-item="page" ma:key="*item">
+                                <navigator id="navigator-{{page.id}}" url="/page/component/pages/{{page.name}}/{{page.name}}" class="navigator navigator-{{page.name}}">
+                                    <view id="{{page.id}}" class="navigator-content">{{page.name}}</view>
+                                    <view class="navigator-arrow"></view>
+                                </navigator>
+                            </block>
+                        </view>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </view>
+</view>
+

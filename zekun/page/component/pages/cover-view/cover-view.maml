@@ -1,0 +1,18 @@
+<import src="../../../common/head.maml"/>
+<import src="../../../common/foot.maml"/>
+
+<view class="container">
+	<template is="head" data="{{title: 'cover-view'}}" />
+
+  <button bindtap="changeColor">12345</button>
+
+  <camera device-position="back" flash="off" binderror="error" style="width: 100%; height: 720rpx;">
+    <cover-view class="cover-view">
+      <cover-view class="c-cover-view {{red}}">这是red</cover-view>
+      <cover-view class="c-cover-view green">这是green</cover-view>
+      <cover-view class="c-cover-view yellow">这是yellow</cover-view>
+    </cover-view>
+  </camera>
+
+	<template is="foot" />
+</view>

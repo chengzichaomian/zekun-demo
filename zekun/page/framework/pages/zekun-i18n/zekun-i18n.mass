@@ -1,0 +1,5 @@
+@import '../../../common/lib/weui.mass';
+
+.buttonArea{
+  margin-top: 30px;
+}

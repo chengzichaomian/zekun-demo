@@ -1,0 +1,36 @@
+@import "/page/common/index.mass";
+.zekun_demo_title{
+    padding: 32rpx;
+    font-size: 28rpx;
+    line-height: 32rpx;
+    color: rgba(69, 90, 100, 0.6);
+}
+
+.zekun_demo_card{
+    margin:0 24rpx;
+    border-radius: 16rpx;
+    background-color: white;
+}
+
+.zekun_cell{
+    padding: 20rpx 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.underLine{
+    height: 3rpx;
+    background-color: #f8f8f8;
+}
+
+.zekun_demo_click{
+    background-color: #f2f3f5;
+}
+
+.zekun_form_item{
+    display: flex;
+    flex-direction: column;
+    padding: 0 32rpx;
+}

@@ -1,0 +1,6 @@
+<import src="../../page/common/head.maml" />
+
+<view class="box">
+    我是relationChild
+</view>
+

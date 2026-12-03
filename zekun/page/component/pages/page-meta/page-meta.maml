@@ -1,0 +1,9 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+<page-meta root-font-size="{{rootSize}}">
+    <view class="page-meta" id=" page-meta" style="font-size:2rem">
+        page-meta
+    </view>
+    <view class="fontStyle">第二个节点</view>
+</page-meta>
+

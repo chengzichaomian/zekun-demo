@@ -1,0 +1,21 @@
+{
+  "test": "测试消息",
+  "test2": "测试消息二, {label}, {label2}",
+  "nested": "嵌套消息: {test}",
+  "nested2": "嵌套消息二: {obj.nested.value}",
+  "toggle": "切换语言",
+  "navigate": "跳转",
+  "window.title": "国际化",
+  "log":"日志",
+  "cancelEvent":"取消语言修改监听事件",
+  "selectTest": "{gender, select, male {男} female {女} other {其他}}",
+  "selectTestNest": "{mood, select, good {{how}天气!} sad {{how}天气.} other {其他!}}",
+  "component":"组件",
+  "ui":"扩展组件",
+  "api":"接口",
+  "framework":"框架",
+  "changeLanguage":"改变语言",
+  "showModal":"展示模态框",
+  "cancel": "取消",
+  "confirm": "确认"
+}

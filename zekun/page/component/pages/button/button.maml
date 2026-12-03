@@ -1,0 +1,49 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'button'}}" />
+
+    <view class="page-body">
+        <view class="btn-area" id="buttonContainer">
+            <view hover-class="hoverclass" hover-start-time="200" hover-stay-time="5000">
+                <button class="btn-area1" type="primary" size="default">
+                    页面主操作 Normal
+                </button>
+                <button class="btn-area2" type="primary" loading="true" hover-stop-propagation='true'>页面主操作 Loading</button>
+                <button class="btn-area3" type="primary" disabled="true" hover-stop-propagation='true'>页面主操作 Disabled</button>
+            </view>
+
+            <button class="btn-area4" type="default" hover-class="buttonHoverclass" hover-start-time="2000" hover-stay-time="1000">页面次要操作 Normal</button>
+            <button class="btn-area5" type="default" disabled="true">页面次要操作 Disabled</button>
+
+            <button class="btn-area6" type="warn" hover-class="none" disabled="false">警告类操作 Normal</button>
+            <button class="btn-area7" type="warn" disabled="true">警告类操作 Disabled</button>
+            <button class="btn-area8" type="default" hover-class="button-hover" hover-start-time="1000" hover-stay-time="1000">页面次要操作hover</button>
+
+            <view class="button-sp-area">
+                <button class="button-sp-area1" type="primary" plain="true">按钮</button>
+                <button class="button-sp-area2" type="primary" disabled="true" plain="true">不可点击的按钮</button>
+
+                <button class="button-sp-area3" type="default" plain="true">按钮</button>
+                <button class="button-sp-area4" type="default" disabled="true" plain="true">按钮</button>
+
+                <button class="mini-btn mini-btn1" type="primary" size="mini">按钮</button>
+                <button class="mini-btn mini-btn2" type="default" size="mini">按钮</button>
+                <button class="mini-btn mini-btn3" type="warn" size="mini">按钮</button>
+            </view>
+            <view class="button-area-abnormal" hover-class="hoverclass" hover-start-time="200" hover-stay-time="3000">
+                <button class="button-area-abnormal1" type="primary" size="abc" plain="abc">非法值测试按钮1</button>
+                <button class="button-area-abnormal2" type="123" size="abc" loading="abc">非法值测试按钮2</button>
+                <button class="button-area-abnormal3" disabled="abc">非法值测试按钮3</button>
+                <button class="button-area-abnormal4" hover-class="abc">非法值测试按钮4</button>
+                <button class="button-area-abnormal5" type="primary" hover-stop-propagation='abc'>非法值测试按钮5</button>
+                <button class="button-area-abnormal6" type="default" hover-class="buttonHoverclass" hover-start-time="abc" hover-stay-time="abc">非法值测试按钮6</button>
+
+            </view>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

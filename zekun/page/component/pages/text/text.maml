@@ -1,0 +1,33 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'text'}}" />
+
+    <view class="page-body">
+        <view class="page-section page-section-spacing">
+            <view class="text-box" scroll-y="true" scroll-top="{{scrollTop}}">
+                <text userSelect={{userSelect}} space="emsp" decode={{decode}} class="text1">{{text}}</text>
+            </view>
+            <view>
+                <text userSelect=true space="ensp" class="text2">中文字符 空格ensp</text>
+            </view>
+            <view>
+                <text userSelect=false space="nbsp" class="text3">中文字符 空格nbsp</text>
+            </view>
+            <view>
+                <text space="emsp" class="text4">中文字符 空格emsp</text>
+            </view>
+            <view>
+                <text userSelect=123 space="abc" class="text5">中文字符 空格非法</text>
+            </view>
+            <button disabled="{{!canAdd}}" bindtap="add" class="addline">add line</button>
+            <button disabled="{{!canRemove}}" bindtap="remove">remove line</button>
+            <button bindtap="setDecode" class="btn-decode">set decode</button>
+            <button bindtap="setUserSelect" class="btn-user-select">set user select</button>
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

@@ -1,0 +1,19 @@
+<view>
+    <view style="background-color:blue;height:200px;">
+        <maui-sticky bindscroll="onScroll">
+            <button style="width:120px;margin-left: 5px" type="primary">基础用法</button>
+        </maui-sticky>
+    </view>
+    <view style="background-color:yellow;height:200px;" id="container">
+        <maui-sticky container="{{container}}">
+            <button style="width:120px;margin-left: 130px" type="warn">指定容器</button>
+        </maui-sticky>
+    </view>
+    <view style="background-color:white;height:200px;">
+        <maui-sticky offset-top="{{ 150 }}">
+            <button type="info" style="width:120px;margin-left: 250px">吸顶距离</button>
+        </maui-sticky>
+    </view>
+    <view style="height: 10000px;width: 10000px"></view>
+</view>
+

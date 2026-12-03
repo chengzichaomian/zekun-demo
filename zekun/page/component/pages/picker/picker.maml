@@ -1,0 +1,131 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+	<template is="head" data="{{title: 'picker'}}" />
+
+	<view class="page-body">
+		<view class="page-section">
+			<form catchsubmit="submit" catchreset="reset">
+				<view class="weui-cells__title">普通选择器</view>
+				<view class="weui-cells weui-cells_after-title">
+					<view class="weui-cell weui-cell_input">
+						<view class="weui-cell__hd">
+							<view class="weui-label">当前选择</view>
+						</view>
+						<view class="weui-cell__bd">
+							<picker name="picker1" headerText='标题' bindchange="bindPickerChange" bindcancel="bindcancel" value="{{index}}" range="{{array}}">
+								<view class="weui-input">{{array[index]}}</view>
+							</picker>
+						</view>
+					</view>
+				</view>
+
+				<view class="weui-cells__title">选择器禁用</view>
+				<view class="weui-cells weui-cells_after-title">
+					<view class="weui-cell weui-cell_input">
+						<view class="weui-cell__hd">
+							<view class="weui-label">当前选择</view>
+						</view>
+						<view class="weui-cell__bd">
+							<picker name="picker1_disabled" disabled="true" bindchange="bindPickerChange"  value="{{index}}" range="{{array}}">
+								<view class="weui-input">{{array[0]}}</view>
+							</picker>
+						</view>
+					</view>
+				</view>
+
+				<view class="weui-cells__title">设置了range-key的普通选择器</view>
+				<view class="weui-cells weui-cells_after-title">
+					<view class="weui-cell weui-cell_input">
+						<view class="weui-cell__hd">
+							<view class="weui-label">当前选择</view>
+						</view>
+						<view class="weui-cell__bd">
+							<picker name="picker1_rangekey" bindchange="bindPickerChangeForRangeKey" bindcancel="bindcancel" range="{{objectArray}}" value="{{rangeKeyIndex}}" range-key="name">
+								<view class="weui-input">{{objectArray[rangeKeyIndex]['name']}}</view>
+							</picker>
+						</view>
+					</view>
+				</view>
+
+				<view class="weui-cells__title">多列选择器</view>
+				<view class="weui-cells weui-cells_after-title">
+					<view class="weui-cell weui-cell_input">
+						<view class="weui-cell__hd">
+							<view class="weui-label">当前选择</view>
+						</view>
+						<view class="weui-cell__bd">
+							<picker name="picker2" mode="multiSelector" bindchange="bindMultiPickerChange" bindcolumnchange="bindMultiPickerColumnChange" value="{{multiIndex}}" range="{{multiArray}}">
+								<view class="weui-input">{{multiSelectRes}}</view>
+							</picker>
+						</view>
+					</view>
+				</view>
+
+				<view class="weui-cells__title">时间选择器</view>
+				<view class="weui-cells weui-cells_after-title">
+					<view class="weui-cell weui-cell_input">
+						<view class="weui-cell__hd">
+							<view class="weui-label">当前选择</view>
+						</view>
+						<view class="weui-cell__bd">
+							<picker name="picker3" mode="time" value="{{time}}" start="09:01" end="21:01" bindchange="bindTimeChange" bindcancel="bindcancel">
+								<view class="weui-input">{{time}}</view>
+							</picker>
+						</view>
+					</view>
+				</view>
+
+				<view class="weui-cells__title">日期选择器</view>
+				<view class="weui-cells weui-cells_after-title">
+					<view class="weui-cell weui-cell_input">
+						<view class="weui-cell__hd">
+							<view class="weui-label">当前选择</view>
+						</view>
+						<view class="weui-cell__bd">
+							<picker name="picker4" mode="date" value="{{date}}" start="2015-09-01" end="2017-09-01" bindchange="bindDateChange" bindcancel="bindcancel">
+								<view class="weui-input">{{date}}</view>
+							</picker>
+						</view>
+					</view>
+				</view>
+
+				<view class="weui-cells__title">只选择年月的日期选择器</view>
+				<view class="weui-cells weui-cells_after-title">
+					<view class="weui-cell weui-cell_input">
+						<view class="weui-cell__hd">
+							<view class="weui-label">当前选择</view>
+						</view>
+						<view class="weui-cell__bd">
+							<picker name="picker4_month" mode="date" value="{{date_month}}" start="2015-09" end="2017-09" fields="month" 
+							bindchange="bindDateMonthChange" bindcancel="bindcancel">
+								<view class="weui-input">{{date_month}}</view>
+							</picker>
+						</view>
+					</view>
+				</view>
+
+				<view class="weui-cells__title">省市区选择器</view>
+				<view class="weui-cells weui-cells_after-title">
+					<view class="weui-cell weui-cell_input">
+						<view class="weui-cell__hd">
+							<view class="weui-label">当前选择</view>
+						</view>
+						<view class="weui-cell__bd">
+						<picker name='picker5' mode="region" bindchange="bindRegionChange" bindcancel="bindcancel" value="{{region}}" custom-item="{{customItem}}">
+								<view class="weui-input">{{region[0]}}，{{region[1]}}，{{region[2]}}</view>
+							</picker>
+						</view>
+					</view>
+				</view>
+				<view class="btn-area">
+					<button type="primary" formType="submit">Submit</button>
+					<button formType="reset">Reset</button>
+				</view>
+			</form>
+		</view>
+	</view>
+
+	<template is="foot" />
+</view>

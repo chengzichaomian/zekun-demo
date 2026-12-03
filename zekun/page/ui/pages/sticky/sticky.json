@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "sticky",
+  "usingComponents": {
+    "maui-sticky": "../../components/sticky/index"
+  }
+}

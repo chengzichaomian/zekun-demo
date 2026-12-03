@@ -1,0 +1,28 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+	<template is="head" data="{{title: 'getNetworkType'}}" />
+
+	<view class="page-body">
+		<view class="btn-area">
+      <view>网络类型为：</view>
+      <view class="weui-cells">
+        <view class="weui-cell">
+          <view class="weui-cell__bd">{{network}}</view>
+        </view>
+        <view class="weui-cell">
+          <view class="weui-cell__bd">{{isConnectVPN}}</view>
+        </view>
+        <view class="weui-cell">
+          <view class="weui-cell__bd1">{{complete}}</view>
+        </view>
+      </view>
+      <view>      
+        <button class="getNetworkType" type="default" bindtap="getNetworkType">获取网络类型</button>
+      </view>
+		</view>
+	</view>
+
+	<template is="foot" />
+</view>

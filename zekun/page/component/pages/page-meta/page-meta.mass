@@ -1,0 +1,4 @@
+.fontStyle{
+  font-size: 14px;
+  color: palegreen;
+}

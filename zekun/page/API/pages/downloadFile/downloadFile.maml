@@ -1,0 +1,29 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'downloadFile'}}" />
+
+    <view class="page-body">
+        <view class="btn-area">
+            <button class="downloadFile" bindtap="popdownloadFile" type='primary'>下载文件</button>
+            <button class="downloadFail" bindtap="downloadFile" type='primary'>下载地址为空</button>
+        </view>
+        <view class="body-view">
+            <text>切换公网</text>
+            <switch checked="{{isPublicNet}}" bindchange="isPublicNetChange" />
+        </view>
+
+        <view class="btn-area">
+            <input style="border: 1px solid black;" model:value="{{url}}"></input>
+            <button class="downloadFile" bindtap="downloadFileFromCustomUrl" type='primary'>从自定义链接下载文件</button>
+        </view>
+        <view ma:if="{{!!info}}" class='result'>
+            <text class="result">返回信息</text>
+            <textarea class="info" value={{info}} />
+        </view>
+    </view>
+
+    <template is="foot" />
+</view>
+

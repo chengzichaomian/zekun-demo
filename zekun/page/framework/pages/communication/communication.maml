@@ -1,0 +1,16 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <detail detail="{{detail}}" propTest="{{propTest}}" id="test1" bindmyevent="onMyEvent">
+        <button id="showSlot" bindtap="showSlot">slot场景</button>
+    </detail>
+    <button id="clickButton" bindtap="clickButton">
+        父页面组件，调用子组件方法
+    </button>
+    <button id="clickSelf" bindtap="clickSelf">
+        没有父子通信
+    </button>
+    <template is="foot" />
+</view>
+

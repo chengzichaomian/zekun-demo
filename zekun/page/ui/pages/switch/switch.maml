@@ -1,0 +1,29 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+
+<view>
+    <template is="head" data="{{title: '基础用法'}}" />
+    <maui-switch checked="{{ isChecked1 }}" bindchange="onChange" data-isChecked="isChecked1" />
+
+    <template is="head" data="{{title: '异步控制'}}" />
+    <maui-switch checked="{{ isChecked6 }}" bindchange="onChange" data-isChecked="isChecked6" />
+
+    <template is="head" data="{{title: '自定义颜色'}}" />
+    <maui-switch checked="{{ isChecked5 }}" activeColor="red" bindchange="onChange" data-isChecked="isChecked5" />
+
+    <template is="head" data="{{title: '自定义大小'}}" />
+    <maui-switch activeColor="#1989fa" checked="{{ isChecked4 }}" size="16px" bindchange="onChange" data-isChecked="isChecked4" />
+
+    <template is="head" data="{{title: '禁用状态'}}" />
+    <maui-switch checked="{{ isChecked2 }}" activeColor="#1989fa" size="30px" disabled bindchange="onChange" data-isChecked="isChecked2" />
+
+
+    <template is="head" data="{{title: '加载状态'}}" />
+    <maui-switch checked="{{ isChecked3 }}" size="30px" activeColor="#1989fa" loading bindchange="onChange" data-isChecked="isChecked3" />
+
+    <template is="head" data="{{title: '设置选中值'}}" />
+    <maui-switch checked="{{ isChecked7 }}" loading="{{false}}" activeValue="起飞" inactiveValue="降落" bindchange="onChange" data-isChecked="isChecked7" />
+
+</view>
+

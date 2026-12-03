@@ -1,0 +1,11 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'base64-Arraybuffer'}}" />
+    <button bindtap="chooseImage">选择图片</button>
+    <image ma:if="{{imageSrc}}" src="{{imageSrc}}" mode="aspectFit" style="width: 300rpx; height: 300rpx; margin-top: 20rpx;"></image>
+    <button bindtap="saveImage">保存图片</button>
+    <template is="foot" />
+</view>
+

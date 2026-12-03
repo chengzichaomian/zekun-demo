@@ -1,0 +1,168 @@
+<import src="../../../common/head.maml" />
+<import src="../../../common/foot.maml" />
+
+<view class="container">
+    <template is="head" data="{{title: 'input'}}" />
+
+    <view class="page-body">
+        <view class="page-section">
+            <view class="weui-cells__title">disabled input</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input input0" value="这是个不可操作的input" disabled />
+                </view>
+            </view>
+        </view>
+        <view class="page-section">
+            <view class="weui-cells__title">可以自动聚焦的input</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input input16" value="显示焦点范围" focus placeholder="将会获取焦点" selection-start=1 selection-end=3 confirmHold='true' confirmType='done' adjustPosition='true' bindfocus="bindfocus" bindblur="bindblur" bindconfirm='bindconfirm' />
+                </view>
+            </view>
+        </view>
+        <view class="page-section">
+            <view class="weui-cells__title">控制最大输入长度的input</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input input1" maxlength="10" placeholder="最大输入长度为10" value='1234567890111' bindfocus="bindfocus" bindconfirm='bindconfirm' bindblur="bindblur" />
+                </view>
+            </view>
+        </view>
+        <view class="page-section">
+            <view class="weui-cells__title inputvalue">实时获取输入值：{{inputValue}}</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input input2" bindinput="bindKeyInput" placeholder="输入同步到view中" />
+                </view>
+            </view>
+        </view>
+        <view class="page-section">
+            <view class="weui-cells__title">控制输入的input</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input input3" bindinput="bindReplaceInput" placeholder="连续的两个1会变成2" />
+                </view>
+            </view>
+        </view>
+        <view class="page-section">
+            <view class="weui-cells__title">直接返回字符串的input</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input input4" type='digit' placeholder="直接返回字符串" bindinput='bindinput' />
+                </view>
+            </view>
+        </view>
+        <view class="page-section">
+            <view class="weui-cells__title">数字输入的input</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input input5" type="number" placeholder="这是一个数字输入框" />
+                </view>
+            </view>
+        </view>
+        <view class="page-section">
+            <view class="weui-cells__title">密码输入的input</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input input6" password type="text" placeholder="这是一个密码输入框" />
+                </view>
+            </view>
+        </view>
+        <view class="page-section">
+            <view class="weui-cells__title">控制占位符颜色的input</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input input8" bindfocus="bindfocus" bindblur="bindblur" placeholder-style="color:#F76260" placeholder-class="placeholderclass" placeholder="占位符字体是红色的" />
+                </view>
+            </view>
+        </view>
+        <view class="page-section">
+            <view class="weui-cells__title">点击键盘右下角时键盘不收起的input</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input" type='text' placeholder="保持键盘不收起" confirmHold />
+                </view>
+            </view>
+        </view>
+        <view class="page-section">
+            <view class="weui-cells__title inputmode">双向绑定的input value值是 {{modelValue}}</view>
+            <view class="weui-cells weui-cells_after-title">
+                <view class="weui-cell weui-cell_input">
+                    <input class="weui-input input9" model:value="{{modelValue}}" />
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="page-section">
+        <view class="weui-cells__title inputmode">身份证输入键盘</view>
+        <view class="weui-cells weui-cells_after-title">
+            <view class="weui-cell weui-cell_input">
+                <input class="weui-input input10" type='idcard' placeholder="身份证输入键盘" />
+            </view>
+        </view>
+    </view>
+    <view class="page-section">
+        <view class="weui-cells__title inputmode">密码安全输入键盘</view>
+        <view class="weui-cells weui-cells_after-title">
+            <view class="weui-cell weui-cell_input">
+                <input class="weui-input input11" type='safe-password' placeholder="密码安全输入键盘" />
+            </view>
+        </view>
+    </view>
+    <view class="page-section">
+        <view class="weui-cells__title inputmode">昵称输入键盘</view>
+        <view class="weui-cells weui-cells_after-title">
+            <view class="weui-cell weui-cell_input">
+                <input class="weui-input input12" type='nickname' placeholder="昵称输入键盘" />
+            </view>
+        </view>
+    </view>
+
+    <view class="page-section">
+        <view class="weui-cells__title inputmode">自动化测试输入1</view>
+        <view class="weui-cells weui-cells_after-title">
+            <view class="weui-cell weui-cell_input">
+                <input class="weui-input input13" type='text' placeholder-style="font-size:20px;font-weight:800" placeholder="自动化输入1_placeholder样式" confirmType='search' />
+            </view>
+        </view>
+    </view>
+    <view class="page-section">
+        <view class="weui-cells__title inputmode">自动化测试输入2</view>
+        <view class="weui-cells weui-cells_after-title">
+            <view class="weui-cell weui-cell_input">
+                <input class="weui-input input14" type='text' placeholder="自动化输入2_confirmType" confirmType='send' />
+            </view>
+        </view>
+    </view>
+    <view class="page-section">
+        <view class="weui-cells__title inputmode">自动化测试输入3</view>
+        <view class="weui-cells weui-cells_after-title">
+            <view class="weui-cell weui-cell_input">
+                <input class="weui-input input15" type='text' placeholder-class="placeholderclass" placeholder="自动化输入3_placeholder样式类" confirmType='next' />
+            </view>
+        </view>
+    </view>
+    <view class="page-section">
+        <view class="weui-cells__title inputmode">自动化测试输入4</view>
+        <view class="weui-cells weui-cells_after-title">
+            <view class="weui-cell weui-cell_input">
+                <input class="weui-input input16" type='text' placeholder-class="placeholderclass" placeholder="自动化输入4" confirmType='go' />
+            </view>
+        </view>
+    </view>
+    <view class="page-section">
+        <view class="weui-cells__title inputmode">自动化测试输入5</view>
+        <view class="weui-cells weui-cells_after-title">
+            <view class="weui-cell weui-cell_input">
+                <!-- <input class="weui-input input17" type='text' placeholder-class="placeholderclass" cursor=2 adjustPosition='false' placeholder="自动化输入5" confirmType='done' bindfocus="bindfocusauto" bindconfirm='bindconfirmauto' bindblur="bindblurauto" /> -->
+                <input class="weui-input input17" type='text' placeholder-class="placeholderclass" cursor=2 adjustPosition='false' placeholder="自动化输入5" confirmType='done' />
+            </view>
+        </view>
+    </view>
+
+
+    <template is="foot" />
+</view>
+

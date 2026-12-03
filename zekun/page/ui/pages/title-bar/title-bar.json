@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "titleBar",
+  "usingComponents": {
+    "maui-title-bar": "../../components/title-bar/index"
+  }
+}
